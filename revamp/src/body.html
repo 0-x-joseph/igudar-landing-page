@@ -1,0 +1,512 @@
+<canvas id="bg" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-door" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V10a6 6 0 0 1 12 0v11M3 21h18"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l6 6 4-4 8 8M21 11v6h-6"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="nav-bar">
+    <a class="logo" href="#home" aria-label="IGUDAR"><!--@LOGO--></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#home" data-scroll="#how-it-works" data-i18n="common.nav.howItWorks"></a>
+      <a href="#simulator" data-nav="simulator" data-i18n="common.nav.simulator"></a>
+      <a href="#calculator" data-nav="calculator" data-i18n="common.nav.calculator"></a>
+      <a href="#pricing" data-nav="pricing" data-i18n="common.nav.pricing"></a>
+      <a href="#beta" data-nav="beta" data-i18n="common.nav.beta"></a>
+      <a href="#faq" data-nav="faq" data-i18n="common.nav.faq"></a>
+    </nav>
+    <div class="nav-end">
+      <div class="dd" id="lang-dd">
+        <button class="dd-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-list" data-i18n-aria="common.language.label"><svg aria-hidden="true"><use href="#i-globe"/></svg><span class="dd-cur">English</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <ul class="dd-list" id="lang-list" role="listbox" data-i18n-aria="common.language.label">
+          <li role="option" tabindex="0" data-lang="en" lang="en" aria-selected="true">English</li>
+          <li role="option" tabindex="0" data-lang="fr" lang="fr" aria-selected="false">Français</li>
+          <li role="option" tabindex="0" data-lang="ar" lang="ar" dir="rtl" aria-selected="false">العربية</li>
+          <li role="option" tabindex="0" data-lang="ary" lang="ar" dir="rtl" aria-selected="false">الدارجة</li>
+        </ul>
+      </div>
+      <button class="icon-btn" id="theme-btn" type="button" aria-pressed="false" aria-label="Light / dark"><svg class="i-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="i-moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <a class="btn btn-primary btn-sig" href="https://app.igudar.tech/auth/register" data-track="nav_beta_access" data-i18n="common.cta.applyForBeta"></a>
+      <button class="menu-btn icon-btn" type="button" aria-expanded="false" aria-controls="menu" data-i18n-aria="common.nav.toggleMenu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+  <nav class="sheet-menu" id="menu" aria-label="Menu">
+    <a href="#home" data-scroll="#how-it-works" data-i18n="common.nav.howItWorks"></a>
+    <a href="#home" data-scroll="#features" data-i18n="common.nav.features"></a>
+    <a href="#simulator" data-i18n="common.nav.simulator"></a>
+    <a href="#calculator" data-i18n="common.nav.calculator"></a>
+    <a href="#pricing" data-i18n="common.nav.pricing"></a>
+    <a href="#beta" data-i18n="common.nav.beta"></a>
+    <a href="#faq" data-i18n="common.nav.faq"></a>
+    <a href="#waitlist" data-page="waitlist" data-track="nav_mobile_waitlist" data-i18n="common.cta.joinWaitlist"></a>
+  </nav>
+</header>
+
+<main class="view" id="view-home" data-view="home">
+<!-- 1 · Hero: text left, the building right, product cards floating around it -->
+<section class="hero wrap" id="top">
+  <div class="hero-text">
+    <a class="chip" href="#beta" data-track="nav_banner_beta"><i></i><span data-i18n="common.banner.text"></span> <b data-i18n="common.banner.cta"></b></a>
+    <h1 class="display" data-lines data-i18n="home.hero.title"></h1>
+    <p class="lead" data-i18n="home.hero.subtitle"></p>
+    <div class="cta-row">
+      <a class="btn btn-primary btn-lg" href="https://app.igudar.tech/auth/register" data-track="hero_beta_access" data-i18n="common.cta.applyForBeta"></a>
+      <a class="btn btn-ghost btn-lg" href="#waitlist" data-page="waitlist" data-track="hero_waitlist" data-i18n="common.cta.joinWaitlist"></a>
+    </div>
+    <p class="small muted hero-note" data-i18n="home.hero.note"></p>
+  </div>
+  <div class="stage" data-tilt-root>
+    <div class="stage-glow" aria-hidden="true"></div>
+    <div class="stage-poster" aria-hidden="true"><!--@AGADIR--></div>
+    <canvas id="c-hero" class="gl" aria-hidden="true"></canvas>
+    <div class="float mini" style="--dx:-1;--dy:.6">
+      <span class="mini-label" data-i18n="simulator.hero.amountLabel"></span>
+      <div class="mini-amount">
+        <button class="step-btn" type="button" data-step="-1" data-i18n-aria="simulator.ticket.decrease"><svg aria-hidden="true"><use href="#i-minus"/></svg></button>
+        <output class="num"><b data-sim="amount"></b><span data-unit>MAD</span></output>
+        <button class="step-btn" type="button" data-step="1" data-i18n-aria="simulator.ticket.increase"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+      </div>
+      <div class="mini-row"><span data-i18n="simulator.hero.tiles.netCash"></span><b class="num" data-sim="cash"></b></div>
+      <div class="mini-row"><span data-i18n="common.scenarios.pessimistic"></span><b class="num dim" data-sim="cashPv"></b></div>
+      <span class="tiny" data-i18n="simulator.hero.assumptions"></span>
+    </div>
+    <div class="float f-rent" style="--dx:1;--dy:-.8">
+      <span class="tag" data-i18n="sections.wallet.badge"></span>
+      <span class="tiny" data-i18n="sections.wallet.tiles.received.label"></span>
+      <b class="num pos" data-fact="wallet.received"></b>
+      <span class="tiny" data-i18n="sections.wallet.tiles.received.note"></span>
+    </div>
+    <div class="float f-own" style="--dx:.8;--dy:1">
+      <i class="dot-s"></i><span data-i18n="sections.howItWorks.pillars.chamber.title"></span>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · Programmes & partners -->
+<section class="partners" aria-labelledby="partners-title">
+  <h2 id="partners-title" data-i18n="home.partners.title"></h2>
+  <div class="marquee" dir="ltr" role="region" tabindex="0" data-i18n-aria="home.partners.region">
+    <div class="marquee-track">
+      <ul>
+        <li><img src="img/p-um6p.png" alt="UM6P" width="209" height="60"></li>
+        <li><img src="img/p-mit-sandbox.png" alt="MIT Sandbox" width="332" height="189"></li>
+        <li><img src="img/p-explorer.png" alt="Explorer" width="343" height="112"></li>
+        <li><img src="img/p-fondation-ocp.svg" alt="Fondation OCP" width="198" height="57"></li>
+        <li><img src="img/p-um6p-launchpad.png" alt="UM6P Launchpad" width="456" height="214"></li>
+        <li><img src="img/p-coe.png" data-i18n-alt="home.partners.genericLogoAlt" alt="" width="290" height="174"></li>
+      </ul>
+      <ul aria-hidden="true">
+        <li><img src="img/p-um6p.png" alt="" width="209" height="60"></li>
+        <li><img src="img/p-mit-sandbox.png" alt="" width="332" height="189"></li>
+        <li><img src="img/p-explorer.png" alt="" width="343" height="112"></li>
+        <li><img src="img/p-fondation-ocp.svg" alt="" width="198" height="57"></li>
+        <li><img src="img/p-um6p-launchpad.png" alt="" width="456" height="214"></li>
+        <li><img src="img/p-coe.png" alt="" width="290" height="174"></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · How it works: steps on the left, the building follows on the right -->
+<section class="section" id="how-it-works" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="head center rv">
+      <span class="eyebrow" data-i18n="sections.howItWorks.eyebrow"></span>
+      <h2 class="display h2" id="how-title" data-i18n="sections.howItWorks.title"></h2>
+      <p class="lead" data-i18n="sections.howItWorks.intro"></p>
+    </div>
+    <div class="how" data-step="0">
+      <div class="how-panel">
+        <div class="how-poster" aria-hidden="true"><!--@AGADIR--></div>
+        <canvas id="c-how" class="gl" aria-hidden="true"></canvas>
+        <span class="how-num num" aria-hidden="true">01</span>
+        <ol class="how-dots" aria-hidden="true"><li class="on"></li><li></li><li></li><li></li></ol>
+      </div>
+      <ol class="how-steps" data-i18n-aria="sections.howItWorks.tablist">
+        <li class="how-step on" data-how="0">
+          <span class="how-label num">01</span>
+          <h3 class="display h3" data-i18n="sections.howItWorks.pillars.building.title"></h3>
+          <p class="muted" data-i18n="sections.howItWorks.pillars.building.story"></p>
+          <div class="inig"><span data-i18n="sections.howItWorks.inIgudar"></span><p data-i18n="sections.howItWorks.pillars.building.inIgudar"></p></div>
+        </li>
+        <li class="how-step" data-how="1">
+          <span class="how-label num">02</span>
+          <h3 class="display h3" data-i18n="sections.howItWorks.pillars.chamber.title"></h3>
+          <p class="muted" data-i18n="sections.howItWorks.pillars.chamber.story"></p>
+          <div class="inig"><span data-i18n="sections.howItWorks.inIgudar"></span><p data-i18n="sections.howItWorks.pillars.chamber.inIgudar"></p></div>
+        </li>
+        <li class="how-step" data-how="2">
+          <span class="how-label num">03</span>
+          <h3 class="display h3" data-i18n="sections.howItWorks.pillars.keeper.title"></h3>
+          <p class="muted" data-i18n="sections.howItWorks.pillars.keeper.story"></p>
+          <div class="inig"><span data-i18n="sections.howItWorks.inIgudar"></span><p data-i18n="sections.howItWorks.pillars.keeper.inIgudar"></p></div>
+        </li>
+        <li class="how-step" data-how="3">
+          <span class="how-label num">04</span>
+          <h3 class="display h3" data-i18n="sections.howItWorks.pillars.rules.title"></h3>
+          <p class="muted" data-i18n="sections.howItWorks.pillars.rules.story"></p>
+          <div class="inig"><span data-i18n="sections.howItWorks.inIgudar"></span><p data-i18n="sections.howItWorks.pillars.rules.inIgudar"></p></div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · The facts -->
+<section class="section facts-sec" id="facts" aria-labelledby="facts-title">
+  <div class="wrap">
+    <div class="head center rv">
+      <span class="eyebrow" data-i18n="home.facts.eyebrow"></span>
+      <h2 class="display h2" id="facts-title" data-i18n="home.facts.title"></h2>
+    </div>
+    <dl class="facts">
+      <div class="fact card rv" data-spot>
+        <dd class="fact-fig num"><span data-fact="fact.ticket" data-count></span><small data-unit>MAD</small></dd>
+        <dt data-i18n="home.facts.items.ticket.label"></dt>
+        <dd class="muted"><p data-i18n="home.facts.items.ticket.note"></p></dd>
+      </div>
+      <div class="fact card rv" data-spot style="--d:1">
+        <dd class="fact-fig num"><span data-fact="fact.fee" data-count></span><small>%</small></dd>
+        <dt data-i18n="home.facts.items.entry.label"></dt>
+        <dd class="muted"><p data-i18n="home.facts.items.entry.note"></p></dd>
+      </div>
+      <div class="fact card rv" data-spot style="--d:2">
+        <dd class="fact-fig num"><span data-fact="fact.exit"></span></dd>
+        <dt data-i18n="home.facts.items.exit.label"></dt>
+        <dd class="muted"><p data-i18n="home.facts.items.exit.note"></p></dd>
+      </div>
+    </dl>
+    <p class="center-row rv"><a class="link link-arrow" href="#pricing"><span data-i18n="home.facts.cta"></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  </div>
+</section>
+
+<!-- 5 · We built something different: three large cards -->
+<section class="section" id="different" aria-labelledby="diff-title">
+  <div class="wrap">
+    <div class="head center rv"><h2 class="display h2" id="diff-title" data-i18n="home.painPoints.title"></h2></div>
+    <div class="offers">
+      <article class="offer card rv" data-spot>
+        <div class="offer-art a-violet" data-tilt aria-hidden="true">
+          <svg viewBox="0 0 300 220" fill="none" stroke-linecap="round" stroke-linejoin="round"><g class="sheet s3"><rect x="70" y="26" width="170" height="164" rx="16" fill="#fff" opacity=".35"/></g><g class="sheet s2"><rect x="64" y="30" width="170" height="164" rx="16" fill="#fff" opacity=".6"/></g><g class="sheet s1"><rect x="56" y="34" width="170" height="164" rx="16" fill="#fff"/><path d="M78 66h72M78 92h126M78 116h126M78 140h92" stroke="#17131F" stroke-width="5" opacity=".28"/><circle cx="198" cy="66" r="13" fill="#5D18E9"/><path d="M192 66l4.5 4.5L204 62" stroke="#fff" stroke-width="2.6"/><path d="M78 168h46" stroke="#5D18E9" stroke-width="8"/></g></svg>
+          <span class="pill"><i></i><span data-i18n="home.painPoints.cards.access.stat"></span></span>
+        </div>
+        <div class="offer-text">
+          <span class="eyebrow" data-i18n="home.painPoints.cards.access.eyebrow"></span>
+          <h3 class="display h3" data-i18n="home.painPoints.cards.access.title"></h3>
+          <p class="muted" data-i18n="home.painPoints.cards.access.body"></p>
+        </div>
+      </article>
+      <article class="offer card flip rv" data-spot>
+        <div class="offer-art a-saffron" data-tilt aria-hidden="true">
+          <svg viewBox="0 0 300 220" fill="none" stroke="#17131F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g fill="#fff"><path d="M36 190V104a24 24 0 0 1 48 0v86z"/><path d="M96 190V104a24 24 0 0 1 48 0v86z"/><path d="M216 190V104a24 24 0 0 1 48 0v86z"/></g><path class="door" d="M156 190V104a24 24 0 0 1 48 0v86z" fill="#5D18E9" stroke="#5D18E9"/><path d="M173 142h14" stroke="#fff" stroke-width="3"/><path d="M20 190h260"/><path d="M36 56h228M36 40l7-12 7 12M62 40l7-12 7 12M88 40l7-12 7 12M114 40l7-12 7 12M140 40l7-12 7 12M166 40l7-12 7 12M192 40l7-12 7 12M218 40l7-12 7 12M244 40l7-12 7 12" opacity=".55"/></svg>
+          <span class="pill"><i></i><span data-i18n="home.painPoints.cards.ownership.stat"></span></span>
+        </div>
+        <div class="offer-text">
+          <span class="eyebrow" data-i18n="home.painPoints.cards.ownership.eyebrow"></span>
+          <h3 class="display h3" data-i18n="home.painPoints.cards.ownership.title"></h3>
+          <p class="muted" data-i18n="home.painPoints.cards.ownership.body"></p>
+        </div>
+      </article>
+      <article class="offer card rv" data-spot>
+        <div class="offer-art a-teal" data-tilt aria-hidden="true">
+          <svg viewBox="0 0 300 220" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="28" y="30" width="244" height="160" rx="18" fill="#fff"/><path d="M52 160h196M52 124h196M52 88h196" stroke="#17131F" stroke-width="2" opacity=".14"/><path class="spark" pathLength="1" d="M52 144l34-10 30 6 34-30 30 10 34-32 34 8" stroke="#5D18E9" stroke-width="4"/><circle class="pulse" cx="248" cy="96" r="14" stroke="#207F72" stroke-width="2"/><circle cx="248" cy="96" r="7" fill="#207F72"/></svg>
+          <span class="pill"><i></i><span data-i18n="home.painPoints.cards.visibility.stat"></span></span>
+        </div>
+        <div class="offer-text">
+          <span class="eyebrow" data-i18n="home.painPoints.cards.visibility.eyebrow"></span>
+          <h3 class="display h3" data-i18n="home.painPoints.cards.visibility.title"></h3>
+          <p class="muted" data-i18n="home.painPoints.cards.visibility.body"></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · Simulator -->
+<section class="section" id="home-sim" aria-labelledby="sim-title">
+  <div class="wrap">
+    <div class="head center rv">
+      <span class="eyebrow" data-i18n="simulator.hero.eyebrow"></span>
+      <h2 class="display h2" id="sim-title" data-i18n="simulator.hero.title"></h2>
+    </div>
+    <div class="sim card rv" data-spot>
+      <div class="sim-ctl">
+        <label for="amount" data-i18n="simulator.hero.amountLabel"></label>
+        <div class="amount">
+          <button class="step-btn" type="button" data-step="-1" data-i18n-aria="simulator.ticket.decrease"><svg aria-hidden="true"><use href="#i-minus"/></svg></button>
+          <output class="num" for="amount"><b data-sim="amount"></b><span data-unit>MAD</span></output>
+          <button class="step-btn" type="button" data-step="1" data-i18n-aria="simulator.ticket.increase"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+        </div>
+        <input type="range" id="amount" min="25000" max="500000" step="5000" value="25000">
+        <p class="small muted" data-i18n="simulator.hero.assumptions"></p>
+        <dl class="outlay">
+          <dt data-i18n="simulator.hero.tiles.outlay"></dt>
+          <dd><b class="num" data-sim="outlay"></b></dd>
+          <dd class="small muted" data-sim="entryFee"></dd>
+        </dl>
+      </div>
+      <div class="sim-out" aria-live="polite">
+        <dl class="tiles">
+          <div class="tile"><dt data-i18n="simulator.hero.tiles.netCash"></dt><dd class="big num" data-sim="cash"></dd><dd class="worse num" data-sim="cashP"></dd></div>
+          <div class="tile"><dt data-i18n="simulator.hero.tiles.netIrr"></dt><dd class="big num" data-sim="irr"></dd><dd class="worse num" data-sim="irrP"></dd></div>
+        </dl>
+        <div class="compare">
+          <h3 data-i18n="simulator.hero.tiles.netProfit"></h3>
+          <div class="bars">
+            <div class="bar is-pess"><span data-i18n="common.scenarios.pessimistic"></span><div class="bar-track"><div class="bar-fill" data-bar="profitP"></div></div><b class="num" data-sim="profitP"></b></div>
+            <div class="bar"><span data-i18n="common.scenarios.base"></span><div class="bar-track"><div class="bar-fill" data-bar="profit"></div></div><b class="num" data-sim="profit"></b></div>
+            <div class="bar is-bank"><span data-i18n="simulator.hero.bankDeposit"></span><div class="bar-track"><div class="bar-fill" data-bar="bank"></div></div><b class="num" data-sim="bank"></b></div>
+          </div>
+          <p class="badcase" data-sim="badCase"></p>
+        </div>
+      </div>
+      <div class="sim-foot">
+        <div class="sim-actions">
+          <a class="btn btn-ghost" href="#simulator"><span data-i18n="simulator.hero.openFull"></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="link" href="#home" data-scroll="#money" data-i18n="simulator.hero.howCalculated"></a>
+        </div>
+        <p class="notice"><svg aria-hidden="true"><use href="#i-info"/></svg><span data-i18n="common.notice.indicative"></span></p>
+      </div>
+    </div>
+
+    <div class="duo">
+      <div class="phone-wrap rv" data-tilt>
+        <div class="phone-disc" aria-hidden="true"></div>
+        <div class="phone">
+          <div class="phone-top"><b data-i18n="sections.wallet.heading"></b><span class="tag" data-i18n="sections.wallet.badge"></span></div>
+          <dl class="wallet">
+            <div><dt data-i18n="sections.wallet.tiles.committed.label"></dt><dd><b class="num" data-fact="wallet.committed"></b><p data-i18n="sections.wallet.tiles.committed.note"></p></dd></div>
+            <div><dt data-i18n="sections.wallet.tiles.escrow.label"></dt><dd><b class="num" data-fact="wallet.escrow"></b><p data-i18n="sections.wallet.tiles.escrow.note"></p></dd></div>
+            <div><dt data-i18n="sections.wallet.tiles.invested.label"></dt><dd><b class="num" data-fact="wallet.invested"></b><p data-i18n="sections.wallet.tiles.invested.note"></p></dd></div>
+            <div><dt data-i18n="sections.wallet.tiles.received.label"></dt><dd><b class="num pos" data-fact="wallet.received"></b><p data-i18n="sections.wallet.tiles.received.note"></p></dd></div>
+          </dl>
+          <p class="tiny" data-i18n="sections.wallet.footnote"></p>
+        </div>
+      </div>
+      <div class="duo-text rv" style="--d:1">
+        <h3 class="display h2" data-i18n="sections.howItWorks.follow.title"></h3>
+        <p class="lead" data-i18n="sections.howItWorks.follow.body"></p>
+        <ul class="path3" aria-hidden="true">
+          <li data-i18n="sections.dirhamPath.stops.bank"></li><li data-i18n="sections.dirhamPath.stops.escrow"></li><li data-i18n="sections.dirhamPath.stops.building"></li>
+        </ul>
+        <a class="btn btn-ghost" href="#home" data-scroll="#home-sim"><span data-i18n="sections.howItWorks.follow.cta"></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · Features: three layers, then one property dossier (demo data) -->
+<section class="section" id="features" aria-labelledby="feat-title">
+  <div class="wrap">
+    <div class="head center rv">
+      <span class="eyebrow" data-i18n="sections.features.eyebrow"></span>
+      <h2 class="display h2" id="feat-title" data-i18n="sections.features.title"></h2>
+      <p class="lead" data-i18n="sections.features.intro"></p>
+    </div>
+    <ul class="feats">
+      <li class="rv"><span class="ico"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><h3 data-i18n="sections.dossier.layers.market.title"></h3><p class="muted" data-i18n="sections.dossier.layers.market.desc"></p></li>
+      <li class="rv" style="--d:1"><span class="ico"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><h3 data-i18n="sections.dossier.layers.risk.title"></h3><p class="muted" data-i18n="sections.dossier.layers.risk.desc"></p></li>
+      <li class="rv" style="--d:2"><span class="ico"><svg aria-hidden="true"><use href="#i-spark"/></svg></span><h3 data-i18n="sections.dossier.layers.match.title"></h3><p class="muted" data-i18n="sections.dossier.layers.match.desc"></p></li>
+    </ul>
+    <article class="dossier card rv" data-spot>
+      <div class="dossier-top">
+        <div class="dossier-art" aria-hidden="true"><!--@AGADIR--></div>
+        <div class="dossier-id">
+          <span class="tag" data-i18n="sections.dossier.badge"></span>
+          <h3 class="display h3" data-i18n="sections.dossier.demo.name"></h3>
+          <p class="muted" data-i18n="sections.dossier.demo.where"></p>
+        </div>
+        <div class="dossier-stats">
+          <dl>
+            <div><dt data-i18n="sections.dossier.stats.minTicket"></dt><dd class="num" data-fact="dossier.ticket"></dd></div>
+            <div><dt data-i18n="sections.dossier.stats.cashYield"></dt><dd class="num hi" data-fact="dossier.yield"></dd></div>
+            <div><dt data-i18n="sections.dossier.stats.irr"></dt><dd class="num hi" data-fact="dossier.irr"></dd></div>
+          </dl>
+          <p class="small muted" data-i18n="sections.dossier.stats.scenario"></p>
+        </div>
+      </div>
+      <div class="layers">
+        <section class="layer">
+          <span class="tag" data-i18n="sections.dossier.badge"></span>
+          <h4 data-i18n="sections.dossier.layers.market.title"></h4>
+          <div class="chart rv" role="img" data-aria="chart">
+            <div class="col" style="--h:1;--d:0"><b class="num" data-fact="bar.property"></b><i></i><span data-i18n="sections.dossier.chart.bars.property"></span></div>
+            <div class="col" style="--h:.8875;--d:1"><b class="num" data-fact="bar.district"></b><i></i><span data-i18n="sections.dossier.chart.bars.district"></span></div>
+            <div class="col" style="--h:.2275;--d:2"><b class="num" data-fact="bar.deposit"></b><i></i><span data-i18n="sections.dossier.chart.bars.deposit"></span></div>
+          </div>
+          <p class="small muted" data-i18n="sections.dossier.chart.note"></p>
+        </section>
+        <section class="layer">
+          <span class="tag" data-i18n="sections.dossier.badge"></span>
+          <h4 data-i18n="sections.dossier.layers.risk.title"></h4>
+          <ul class="chips">
+            <li><svg aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="sections.dossier.risks.lateRent"></span></li>
+            <li><svg aria-hidden="true"><use href="#i-door"/></svg><span data-i18n="sections.dossier.risks.vacancy"></span></li>
+            <li><svg aria-hidden="true"><use href="#i-trend"/></svg><span data-i18n="sections.dossier.risks.price"></span></li>
+          </ul>
+        </section>
+        <section class="layer">
+          <span class="tag" data-i18n="sections.dossier.badge"></span>
+          <h4 data-i18n="sections.dossier.layers.match.title"></h4>
+          <div class="meter" role="img" data-aria="meter"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div>
+          <p class="small muted" data-i18n="sections.dossier.demo.profile"></p>
+        </section>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 8 · How your money moves: the safety section -->
+<section class="section deep" id="money" aria-labelledby="money-title">
+  <div class="wrap">
+    <div class="head center rv">
+      <span class="eyebrow" data-i18n="sections.moneyMoves.eyebrow"></span>
+      <h2 class="display h2" id="money-title" data-i18n="sections.moneyMoves.title"></h2>
+      <p class="lead" data-i18n="sections.moneyMoves.intro"></p>
+    </div>
+    <div class="money">
+      <aside class="money-side">
+        <ol class="rail">
+          <li class="stop on"><b data-i18n="sections.moneyMoves.timeline.commit.when"></b><p data-i18n="sections.moneyMoves.timeline.commit.what"></p></li>
+          <li class="stop"><b data-i18n="sections.moneyMoves.timeline.close.when"></b><p data-i18n="sections.moneyMoves.timeline.close.what"></p></li>
+          <li class="stop"><b data-i18n="sections.moneyMoves.timeline.windows.when"></b><p data-i18n="sections.moneyMoves.timeline.windows.what"></p></li>
+          <li class="stop"><b data-i18n="sections.moneyMoves.timeline.sale.when"></b><p data-i18n="sections.moneyMoves.timeline.sale.what"></p></li>
+        </ol>
+      </aside>
+      <ol class="flow" data-i18n-aria="sections.flow.label">
+        <li class="flow-line" aria-hidden="true"><i></i><span class="coin" data-unit>MAD</span></li>
+        <li class="node on"><div class="node-top"><span class="node-n num">1</span><h3 data-i18n="sections.flow.nodes.you.title"></h3></div><p data-i18n="sections.flow.nodes.you.tall"></p><span class="edge" data-i18n="sections.flow.edges.transfer"></span></li>
+        <li class="node"><div class="node-top"><span class="node-n num">2</span><h3 data-i18n="sections.flow.nodes.escrow.title"></h3></div><p data-i18n="sections.flow.nodes.escrow.tall"></p><span class="edge" data-i18n="sections.flow.edges.targetReached"></span>
+          <div class="refund"><span class="edge warn" data-i18n="sections.flow.edges.raiseFailsOrDeadline"></span><div class="node-top"><span class="node-n num" data-i18n="sections.flow.or"></span><h3 data-i18n="sections.flow.nodes.refund.title"></h3></div><p data-i18n="sections.flow.nodes.refund.tall"></p></div>
+        </li>
+        <li class="node"><div class="node-top"><span class="node-n num">3</span><h3 data-i18n="sections.flow.nodes.sas.title"></h3></div><p data-i18n="sections.flow.nodes.sas.wide"></p><span class="edge" data-i18n="sections.flow.edges.buys"></span></li>
+        <li class="node"><div class="node-top"><span class="node-n num">4</span><h3 data-i18n="sections.flow.nodes.property.title"></h3></div><p data-i18n="sections.flow.nodes.property.tall"></p><span class="edge" data-i18n="sections.flow.edges.operatorPaysRent"></span></li>
+        <li class="node"><div class="node-top"><span class="node-n num">5</span><h3 data-i18n="sections.flow.nodes.rent.title"></h3></div><p data-i18n="sections.flow.nodes.rent.tall"></p></li>
+        <li class="node is-net"><div class="node-top"><span class="node-n num">6</span><h3 data-i18n="sections.flow.nodes.net.title"></h3></div><p data-i18n="sections.flow.nodes.net.tall"></p><span class="edge" data-i18n="sections.flow.edges.exitWindows"></span></li>
+        <li class="node"><div class="node-top"><span class="node-n num">7</span><h3 data-i18n="sections.flow.nodes.exit.title"></h3></div><p data-i18n="sections.flow.nodes.exit.tall"></p></li>
+      </ol>
+    </div>
+    <div class="feesbox card rv" id="fees" data-spot>
+      <div>
+        <h3 class="display h3" data-i18n="sections.moneyMoves.fees.title"></h3>
+        <p class="muted" data-i18n="sections.moneyMoves.fees.body"></p>
+      </div>
+      <ul>
+        <li><a class="link link-arrow" href="#pricing"><span data-i18n="sections.moneyMoves.fees.grid"></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a class="link link-arrow" href="#calculator"><span data-i18n="sections.moneyMoves.fees.calculator"></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a class="link link-arrow" href="#simulator"><span data-i18n="sections.moneyMoves.fees.simulator"></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · Final call -->
+<div class="wrap final-wrap">
+  <section class="final rv" id="start" aria-labelledby="final-title">
+    <div class="final-tex" aria-hidden="true"></div>
+    <div class="final-text">
+      <h2 class="display" id="final-title" data-i18n="home.finalCta.title"></h2>
+      <p data-i18n="home.finalCta.body"></p>
+      <div class="cta-row">
+        <a class="btn btn-light btn-lg" href="https://app.igudar.tech/auth/register" data-track="final_beta_access" data-i18n="common.cta.applyForBeta"></a>
+        <a class="btn btn-line-light btn-lg" href="#waitlist" data-page="waitlist" data-track="final_waitlist" data-i18n="common.cta.joinWaitlist"></a>
+      </div>
+      <a class="link-light link-arrow" href="#home" data-scroll="#home-sim"><span data-i18n="sections.howItWorks.follow.cta"></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="final-art" aria-hidden="true"><!--@AGADIR--></div>
+  </section>
+</div>
+</main>
+<!--@PAGES-->
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="#home" aria-label="IGUDAR"><!--@LOGO--></a>
+        <p class="muted" data-i18n="common.footer.tagline"></p>
+      </div>
+      <nav aria-labelledby="f-platform">
+        <h2 id="f-platform" data-i18n="common.footer.columns.platform"></h2>
+        <ul>
+          <li><a href="#home" data-scroll="#how-it-works" data-i18n="common.footer.links.howItWorks"></a></li>
+          <li><a href="#home" data-scroll="#features" data-i18n="common.footer.links.features"></a></li>
+          <li><a href="#pricing" data-i18n="common.footer.links.pricing"></a></li>
+          <li><a href="#simulator" data-i18n="common.footer.links.simulator"></a></li>
+          <li><a href="#calculator" data-i18n="common.nav.calculator"></a></li>
+          <li><a href="#beta" data-i18n="common.footer.links.beta"></a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-support">
+        <h2 id="f-support" data-i18n="common.footer.columns.support"></h2>
+        <ul>
+          <li><a href="#help" data-page="help" data-i18n="common.footer.links.helpCenter"></a></li>
+          <li><a href="#contact" data-page="contact" data-i18n="common.footer.links.contact"></a></li>
+          <li><a href="#faq" data-i18n="common.footer.links.faq"></a></li>
+          <li><a href="#privacy" data-page="privacy" data-i18n="common.footer.links.privacyPolicy"></a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-company">
+        <h2 id="f-company" data-i18n="common.footer.columns.company"></h2>
+        <ul>
+          <li><a href="#about" data-page="about" data-i18n="common.footer.links.about"></a></li>
+          <li><a href="#careers" data-page="careers" data-i18n="common.footer.links.careers"></a></li>
+          <li><a href="#press" data-page="press" data-i18n="common.footer.links.press"></a></li>
+          <li><a href="#partners" data-page="partners" data-i18n="common.footer.links.partners"></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot-base">
+      <p class="notice"><svg aria-hidden="true"><use href="#i-info"/></svg><span data-i18n="common.notice.indicative"></span></p>
+      <div class="foot-legal">
+        <span data-i18n="common.footer.copyright"></span>
+        <ul>
+          <li><a href="#terms" data-page="terms" data-i18n="common.footer.terms"></a></li>
+          <li><a href="#privacy" data-page="privacy" data-i18n="common.footer.privacy"></a></li>
+          <li><a href="#cookies" data-page="cookies" data-i18n="common.footer.cookies"></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="dock"><a class="btn btn-primary btn-lg" href="https://app.igudar.tech/auth/register" data-track="nav_mobile_beta_access" data-i18n="common.cta.applyForBeta"></a></div>
+<dialog class="wl" id="waitlist" aria-labelledby="wl-title">
+  <div class="wl-card">
+    <button class="icon-btn wl-x" type="button" data-wl-close data-i18n-aria="beta.waitlist.modal.close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    <form id="wl-form" novalidate>
+      <h2 class="display h3" id="wl-title" data-i18n="beta.waitlist.modal.title"></h2>
+      <p class="muted" data-i18n="beta.waitlist.modal.lede"></p>
+      <label class="wl-label" for="wl-email" data-i18n="beta.waitlist.modal.emailLabel"></label>
+      <input class="wl-in" id="wl-email" type="email" required autocomplete="email" spellcheck="false" dir="ltr" data-i18n-ph="beta.waitlist.modal.placeholder">
+      <label class="wl-check" for="wl-consent"><input id="wl-consent" type="checkbox"><span data-i18n="beta.form.consent"></span></label>
+      <input class="sr" id="wl-website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="wl-msg" id="wl-msg" role="alert"></p>
+      <button class="btn btn-primary btn-lg" type="submit" id="wl-submit" data-i18n="beta.waitlist.modal.submit"></button>
+    </form>
+    <div class="wl-done" id="wl-done" tabindex="-1" role="status" hidden>
+      <p class="display h3"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="beta.waitlist.modal.successTitle"></span></p>
+      <p class="muted" id="wl-done-body"></p>
+    </div>
+  </div>
+</dialog>
+<div class="wipe" aria-hidden="true"></div>
+<div class="toast" role="status" aria-live="polite"></div>

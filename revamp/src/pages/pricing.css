@@ -1,0 +1,108 @@
+/* Pricing view. Shared look from styles.css; only the plan strip, the fee grid and the who-pays cards live here. */
+#view-pricing .pr-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* page head: keep the shared padding, align the text with the page width below */
+#view-pricing .page-head { display: block; }
+#view-pricing .pr-head { display: grid; gap: 20px; justify-items: start; }
+#view-pricing .pr-head > * { max-width: 980px; }
+#view-pricing .pr-beta { display: inline-flex; align-items: flex-start; gap: 10px; max-width: 62ch; color: var(--muted); }
+#view-pricing .pr-beta svg { width: 16px; height: 16px; flex: none; margin-top: 2px; color: var(--teal-hi); }
+#view-pricing .pr-arrow svg { width: 16px; height: 16px; }
+html[dir="rtl"] #view-pricing .pr-arrow svg { transform: scaleX(-1); }
+html[dir="rtl"] #view-pricing .pr-arrow:hover svg { transform: scaleX(-1) translateX(3px); }
+
+/* the plan strip: identity | fees on this ticket | indicative figures */
+#view-pricing .pr-plan-sec { position: relative; padding-bottom: clamp(24px, 4vw, 48px); }
+#view-pricing .pr-plan { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.05fr) minmax(0, 1.15fr); overflow: hidden; }
+#view-pricing .pr-col { display: grid; gap: 14px; align-content: start; padding: clamp(24px, 3vw, 40px); min-width: 0; }
+#view-pricing .pr-col + .pr-col { border-inline-start: 1px solid var(--line); }
+#view-pricing .pr-id { background: linear-gradient(160deg, color-mix(in srgb, var(--violet) 22%, transparent), transparent 70%); }
+#view-pricing .pr-eyebrow { letter-spacing: .16em; color: var(--violet-hi); }
+#view-pricing .pr-title { font-size: clamp(2rem, 3.2vw, 2.75rem); }
+#view-pricing .pr-k { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+#view-pricing .pr-ticket { display: grid; gap: 6px; margin-top: 10px; padding-top: 20px; border-top: 1px solid var(--line); }
+#view-pricing .pr-ticket-fig { font-size: clamp(2.2rem, 3.6vw, 3rem); font-weight: 700; letter-spacing: -.035em; line-height: 1; white-space: nowrap; }
+#view-pricing .pr-rows { display: grid; }
+#view-pricing .pr-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: .9375rem; }
+#view-pricing .pr-row dt { color: var(--muted); }
+#view-pricing .pr-row dt { flex: 1 1 45%; min-width: 0; }
+#view-pricing .pr-row dd { flex: 0 1 auto; max-width: 58%; font-weight: 700; text-align: end; }
+#view-pricing .pr-row[data-row="entry"] dd { color: var(--fg); }
+#view-pricing .pr-row.is-total { border-bottom-color: var(--line-2); }
+#view-pricing .pr-row.is-total dt { color: var(--fg); font-weight: 600; }
+#view-pricing .pr-row.is-total dd { font-size: 1.125rem; }
+#view-pricing .pr-figs { background: color-mix(in srgb, var(--surface-2) 40%, transparent); }
+#view-pricing .pr-tiles { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+#view-pricing .pr-tiles .tile { padding: 18px 20px; gap: 6px; }
+#view-pricing .pr-tiles .big { font-size: clamp(1.75rem, 2.6vw, 2.35rem); }
+#view-pricing .pr-money { color: var(--fg); }
+#view-pricing .pr-money::after { content: ""; display: block; width: 28px; height: 3px; border-radius: 2px; margin-top: 10px; background: var(--saffron); }
+#view-pricing .pr-suffix { letter-spacing: .02em; }
+#view-pricing .pr-foot { max-width: 78ch; margin-top: 22px; }
+
+/* the fee grid */
+#view-pricing .pr-grid { overflow: hidden; }
+#view-pricing .pr-table-box { overflow-x: auto; }
+#view-pricing .pr-table { width: 100%; border-collapse: collapse; font-size: .9375rem; text-align: start; }
+#view-pricing .pr-table th, #view-pricing .pr-table td { padding: 20px 22px; text-align: start; vertical-align: top; }
+#view-pricing .pr-table thead th { padding-block: 16px; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: color-mix(in srgb, var(--surface-3) 55%, transparent); border-bottom: 1px solid var(--line-2); white-space: nowrap; }
+#view-pricing .pr-table tbody tr + tr > * { border-top: 1px solid var(--line); }
+#view-pricing .pr-table tbody th { font-weight: 600; color: var(--fg); min-width: 236px; }
+#view-pricing .pr-table td:nth-child(2) { min-width: 170px; }
+#view-pricing .pr-table td:nth-child(3), #view-pricing .pr-table td:nth-child(5) { min-width: 180px; }
+#view-pricing .pr-table tbody tr { transition: background .2s; }
+#view-pricing .pr-table tbody tr:hover { background: color-mix(in srgb, var(--fg) 4%, transparent); }
+#view-pricing .pr-fee { display: inline-flex; align-items: baseline; gap: 10px; }
+#view-pricing .pr-code { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; padding: 3px 7px; border-radius: 8px; font-size: .6875rem; font-weight: 700; letter-spacing: .04em; color: var(--muted); background: var(--surface-3); box-shadow: var(--edge); flex: none; }
+#view-pricing .pr-strong { font-weight: 600; color: var(--fg); }
+#view-pricing .pr-you { display: inline-flex; margin-top: 10px; padding: 4px 10px; border-radius: 999px; font-size: .6875rem; font-weight: 700; color: var(--fg); background: color-mix(in srgb, var(--saffron) 22%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--saffron) 55%, transparent); }
+#view-pricing .pr-table tbody th .pr-you { display: flex; width: max-content; max-width: 100%; white-space: normal; }
+/* the one fee you pay yourself */
+#view-pricing .pr-table tr.is-you { background: color-mix(in srgb, var(--saffron) 9%, transparent); }
+#view-pricing .pr-table tr.is-you:hover { background: color-mix(in srgb, var(--saffron) 13%, transparent); }
+#view-pricing .pr-table tr.is-you > th { box-shadow: inset 3px 0 0 var(--saffron); }
+html[dir="rtl"] #view-pricing .pr-table tr.is-you > th { box-shadow: inset -3px 0 0 var(--saffron); }
+#view-pricing tr.is-you .pr-code, #view-pricing li.is-you .pr-code { background: var(--violet); color: #fff; box-shadow: none; }
+#view-pricing .pr-stack { display: none; }
+#view-pricing .pr-note { max-width: 78ch; margin-top: 18px; }
+
+/* who pays what */
+#view-pricing .pr-who { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+#view-pricing .pr-who-card { padding: clamp(24px, 3vw, 34px); display: grid; gap: 12px; align-content: start; }
+#view-pricing .pr-who-card .muted { font-size: .9375rem; }
+#view-pricing .pr-check { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: var(--teal-hi); background: color-mix(in srgb, var(--teal) 22%, transparent); box-shadow: var(--edge); }
+#view-pricing .pr-check svg { width: 20px; height: 20px; }
+#view-pricing .pr-who-card.is-you { box-shadow: var(--edge), inset 0 0 0 1px color-mix(in srgb, var(--saffron) 55%, transparent), 0 30px 60px -40px rgb(0 0 0 / .6); }
+#view-pricing .pr-who-card.is-you .pr-check { color: var(--fg); background: color-mix(in srgb, var(--saffron) 28%, transparent); }
+#view-pricing .pr-who-title { font: 700 1.1875rem/1.25 var(--sans); margin-top: 6px; }
+
+/* closing links */
+#view-pricing .pr-cta-sec { padding-top: 0; }
+#view-pricing .pr-cta { display: grid; gap: 26px; justify-items: center; text-align: center; padding: clamp(32px, 5vw, 64px); }
+#view-pricing .pr-cta .h2 { font-size: clamp(1.9rem, 3.4vw, 3rem); max-width: 22ch; }
+#view-pricing .pr-cta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 28px; }
+#view-pricing .pr-cta .btn { white-space: normal; text-align: center; }
+#view-pricing .pr-cta .notice { max-width: 72ch; text-align: start; }
+
+@media (max-width: 1080px) {
+  #view-pricing .pr-plan { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  #view-pricing .pr-figs { grid-column: 1 / -1; border-inline-start: 0; border-top: 1px solid var(--line); }
+  #view-pricing .pr-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  #view-pricing .pr-plan, #view-pricing .pr-who { grid-template-columns: minmax(0, 1fr); }
+  #view-pricing .pr-col + .pr-col { border-inline-start: 0; border-top: 1px solid var(--line); }
+  #view-pricing .pr-tiles { grid-template-columns: minmax(0, 1fr); }
+  #view-pricing .pr-row { flex-wrap: wrap; gap: 4px 16px; }
+  /* the grid becomes one card per fee */
+  #view-pricing .pr-table-box { display: none; }
+  #view-pricing .pr-stack { display: grid; }
+  #view-pricing .pr-stack li { display: grid; gap: 8px; justify-items: start; padding: 22px 20px; }
+  #view-pricing .pr-stack li + li { border-top: 1px solid var(--line); }
+  #view-pricing .pr-stack li.is-you { background: color-mix(in srgb, var(--saffron) 9%, transparent); box-shadow: inset 3px 0 0 var(--saffron); }
+  html[dir="rtl"] #view-pricing .pr-stack li.is-you { box-shadow: inset -3px 0 0 var(--saffron); }
+  #view-pricing .pr-stack .pr-you { margin-top: 0; }
+  #view-pricing .pr-stack-title { font-weight: 600; font-size: 1.0625rem; }
+  #view-pricing .pr-means { justify-self: stretch; padding: 10px 12px; border-radius: var(--r-sm); font-size: .875rem; font-weight: 600; background: color-mix(in srgb, var(--violet) 14%, transparent); box-shadow: var(--edge); }
+  #view-pricing .pr-cta-row { flex-direction: column; align-items: stretch; }
+  #view-pricing .pr-cta-row .link-arrow { justify-content: center; }
+}

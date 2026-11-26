@@ -48,3 +48,6 @@ next-env.d.ts
 /playwright-report/
 
 .playwright-mcp
+
+# built by revamp/build.mjs before dev and build
+/public/revamp/
