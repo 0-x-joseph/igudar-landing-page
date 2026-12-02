@@ -1,0 +1,122 @@
+{
+  "updated": "Dernière mise à jour : 2 décembre 2026",
+  "eyebrow": "Informations légales",
+  "terms": {
+    "meta": {
+      "title": "Conditions d'utilisation | IGUDAR",
+      "description": "Les règles d'utilisation du site IGUDAR : ce qu'il est, ce qu'il n'est pas, et qui contacter."
+    },
+    "title": "Conditions d'utilisation",
+    "lede": "Les règles d'utilisation de ce site, en langage clair.",
+    "sections": {
+      "site": {
+        "title": "Ce que présente ce site",
+        "body": "<p>Ce site présente IGUDAR, une plateforme d'immobilier fractionné en préparation au Maroc, et sa bêta fermée. Il explique comment la plateforme doit fonctionner, ses frais et ses règles, et vous permet de rejoindre la liste d'attente ou de candidater à la bêta.</p>"
+      },
+      "offer": {
+        "title": "Ce n'est pas une offre",
+        "body": "<p>Rien sur ce site ne constitue une offre ni une sollicitation d'investissement. Aucun investissement n'est collecté avant l'agrément de l'AMMC (loi 15-18 relative au financement collaboratif). Les chiffres du simulateur et du calculateur sont des simulations indicatives fondées sur le modèle financier IGUDAR : les rendements ne sont pas garantis, et ce n'est pas un conseil financier.</p>"
+      },
+      "beta": {
+        "title": "La bêta fermée",
+        "body": "<p>La bêta fonctionne sur la plateforme app.igudar.tech, avec de l'argent fictif uniquement : aucun argent réel n'est collecté ni déplacé. Un fondateur approuve chaque compte manuellement. Avant de commencer, la plateforme vous présente son propre écran de consentement et ses règles.</p>"
+      },
+      "use": {
+        "title": "Utilisation du site",
+        "body": "<ul><li>Utilisez le site et ses formulaires pour ce à quoi ils servent, avec vos propres informations.</li><li>N'essayez pas de perturber le site, de contourner ses protections ni d'en extraire le contenu de façon automatisée.</li><li>Les textes, le nom et le logo IGUDAR, les illustrations et le design appartiennent à IGUDAR. Ne les copiez pas et ne les réutilisez pas sans notre accord écrit.</li></ul>"
+      },
+      "liability": {
+        "title": "Notre responsabilité",
+        "body": "<p>Nous rédigeons ce site avec soin et le corrigeons quand nous trouvons une erreur, mais nous ne pouvons pas promettre qu'il soit toujours complet, à jour ou disponible. Les décisions que vous prenez sur cette base vous appartiennent. Les liens vers d'autres sites sont là par commodité ; nous ne sommes pas responsables de leur contenu.</p>"
+      },
+      "changes": {
+        "title": "Modifications et droit applicable",
+        "body": "<p>Nous pouvons mettre à jour ces conditions ; la date en haut de la page indique la dernière version. Ces conditions sont régies par le droit marocain.</p>"
+      },
+      "contact": {
+        "title": "Contact",
+        "body": "<p>Une question sur ces conditions : <a href=\"mailto:hello@igudar.tech\">hello@igudar.tech</a>.</p>"
+      }
+    }
+  },
+  "privacy": {
+    "meta": {
+      "title": "Politique de confidentialité | IGUDAR",
+      "description": "Les données que collecte le site IGUDAR, pourquoi, qui les traite et comment exercer vos droits."
+    },
+    "title": "Politique de confidentialité",
+    "lede": "Ce que nous collectons, pourquoi, qui le traite, et comment nous joindre à ce sujet.",
+    "sections": {
+      "who": {
+        "title": "Qui est responsable",
+        "body": "<p>IGUDAR exploite ce site et décide de l'usage des données qui y sont collectées. Vos données sont traitées conformément à la loi marocaine sur la protection des données personnelles (loi 09-08), sous le contrôle de la CNDP. Contact : <a href=\"mailto:hello@igudar.tech\">hello@igudar.tech</a>.</p>"
+      },
+      "what": {
+        "title": "Ce que nous collectons",
+        "body": "<ul><li><strong>Liste d'attente :</strong> votre adresse e-mail, votre langue et l'heure de votre consentement.</li><li><strong>Intérêt exprimé dans le simulateur :</strong> votre adresse e-mail, le montant et le scénario choisis, et l'heure de votre consentement.</li><li><strong>Candidature à la bêta :</strong> votre prénom, votre adresse e-mail, votre ville et votre pays, la fourchette de ticket, votre expérience et l'heure de votre consentement.</li><li><strong>Mesure d'audience, seulement si vous l'acceptez :</strong> un numéro de visiteur aléatoire, les pages ouvertes, votre langue, le site d'où vous venez, les balises de campagne du lien, et des étapes comme un clic sur un bouton, l'ouverture d'un formulaire ou la fourchette de montant essayée dans le simulateur. Ces événements ne contiennent jamais votre nom ni votre adresse e-mail. Si vous avez accepté, un formulaire envoyé est relié à ce numéro de visiteur et à ces balises.</li><li><strong>Données techniques :</strong> comme pour tout site, notre hébergeur reçoit votre adresse IP et des informations sur votre navigateur pour afficher les pages et les protéger des abus.</li></ul>"
+      },
+      "why": {
+        "title": "Pourquoi nous les utilisons",
+        "body": "<ul><li>Garder votre place sur la liste d'attente et vous écrire au sujet de la bêta et du lancement.</li><li>Examiner votre candidature à la bêta et vous contacter à ce sujet.</li><li>Donner suite à l'intérêt exprimé dans le simulateur.</li><li>Avec votre consentement, voir quelles pages et quelles étapes fonctionnent, pour améliorer le site.</li><li>Protéger les formulaires contre le spam et les abus.</li></ul><p>Nous ne vendons pas vos données et ne les utilisons pas pour de la publicité.</p>"
+      },
+      "providers": {
+        "title": "Qui les traite pour nous",
+        "body": "<p>Nous faisons appel à quelques prestataires, qui ne traitent les données que sur nos instructions : Vercel (hébergement du site), Supabase (base de données) et Resend (envoi des e-mails). Ces prestataires peuvent traiter des données sur des serveurs situés hors du Maroc.</p>"
+      },
+      "keep": {
+        "title": "Combien de temps nous les gardons",
+        "body": "<p>Nous conservons vos données tant que la liste d'attente, la bêta ou votre demande sont actives, puis nous les supprimons. Vous pouvez nous demander de les supprimer à tout moment.</p>"
+      },
+      "rights": {
+        "title": "Vos droits",
+        "body": "<p>La loi 09-08 vous permet de demander à consulter les données que nous détenons sur vous, de les faire rectifier ou supprimer, et de vous opposer à leur utilisation. Écrivez à <a href=\"mailto:hello@igudar.tech\">hello@igudar.tech</a> depuis l'adresse concernée. Vous pouvez aussi saisir la CNDP (cndp.ma).</p>"
+      },
+      "cookies": {
+        "title": "Cookies",
+        "body": "<p>L'usage des cookies et du stockage du navigateur sur ce site, et la façon de modifier votre choix, sont expliqués dans la <a href=\"#cookies\">politique cookies</a>.</p>"
+      },
+      "changes": {
+        "title": "Modifications",
+        "body": "<p>Nous pouvons mettre à jour cette politique ; la date en haut de la page indique la dernière version.</p>"
+      }
+    }
+  },
+  "cookies": {
+    "meta": {
+      "title": "Politique cookies | IGUDAR",
+      "description": "Ce que le site IGUDAR enregistre dans votre navigateur, et comment modifier votre choix."
+    },
+    "title": "Politique cookies",
+    "lede": "Ce que ce site enregistre dans votre navigateur, et comment modifier votre choix.",
+    "sections": {
+      "summary": {
+        "title": "En bref",
+        "body": "<p>Nous n'utilisons ni cookies publicitaires ni traceurs tiers. Le site garde quelques petits éléments dans le stockage de votre navigateur, qui fonctionne comme des cookies. Ceux dont le site a besoin sont toujours actifs ; la mesure d'audience ne fonctionne que si vous l'acceptez.</p>"
+      },
+      "necessary": {
+        "title": "Nécessaires (toujours actifs)",
+        "body": "<ul><li><strong>igudar-lang</strong> : la langue choisie.</li><li><strong>igudar-theme</strong> : l'affichage clair ou sombre.</li><li><strong>igudar-consent</strong> : votre choix concernant la mesure d'audience.</li><li><strong>igudar-bar</strong> : retient que vous avez fermé la bannière de la bêta.</li></ul><p>Ils restent dans votre navigateur jusqu'à ce que vous l'effaciez, et ne sont jamais envoyés à qui que ce soit.</p>"
+      },
+      "measure": {
+        "title": "Mesure d'audience (seulement si vous acceptez)",
+        "body": "<ul><li><strong>igudar_vid</strong> : un numéro de visiteur aléatoire, conservé jusqu'à ce que vous effaciez votre navigateur ou refusiez la mesure.</li><li><strong>igudar_sid</strong> : un numéro aléatoire pour l'onglet en cours, supprimé à sa fermeture.</li><li><strong>igudar_utm</strong> : les balises de campagne du lien par lequel vous êtes arrivé, supprimées à la fermeture de l'onglet.</li></ul><p>Ils sont envoyés uniquement à notre propre serveur, avec les événements décrits dans la <a href=\"#privacy\">politique de confidentialité</a>. Si votre navigateur envoie le signal Do Not Track ou Global Privacy Control, rien n'est envoyé, même si vous acceptez.</p>"
+      },
+      "third": {
+        "title": "Contenu venant d'autres serveurs",
+        "body": "<p>Pour afficher la page, votre navigateur télécharge les polices depuis Google Fonts et deux scripts (la 3D et le défilement fluide) depuis cdnjs et jsDelivr. Comme tout serveur, ils reçoivent votre adresse IP quand votre navigateur demande ces fichiers.</p>"
+      },
+      "choice": {
+        "title": "Modifier votre choix",
+        "body": "<p>Vous pouvez modifier votre choix à tout moment avec le bouton ci-dessous ou le lien « Paramètres des cookies » en bas de chaque page. Refuser supprime de votre navigateur les éléments de mesure.</p>"
+      }
+    }
+  },
+  "consent": {
+    "label": "Consentement aux cookies",
+    "title": "Cookies",
+    "body": "Nous aimerions mesurer les visites pour améliorer ce site : pas de publicité, pas de traceurs tiers. Vous pouvez changer d'avis à tout moment. <a href=\"#cookies\">Politique cookies</a>",
+    "accept": "Accepter",
+    "refuse": "Refuser",
+    "settings": "Paramètres des cookies"
+  }
+}

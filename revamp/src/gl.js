@@ -124,7 +124,7 @@ var IGGL = (function () {
   }
 
   var VIEWS = { // camera position, look-at
-    hero: [[6.2, 2.2, 10.4], [-1.05, .2, 0]],
+    hero: [[7.65, 2.1, 12.48], [-1.05, -.3, 0]], // framed so the whole tower fits, with room for the pointer tilt
     0: [[8.2, 2.8, 12.6], [0, .15, 0]],
     1: [[3.6, .3, 7.6], [.5, -.3, .5]],
     2: [[1.2, -1.5, 8.2], [.25, -1.75, .6]],

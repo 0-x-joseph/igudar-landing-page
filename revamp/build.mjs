@@ -10,8 +10,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = path.join(ROOT, "revamp");
 const OUT = path.join(ROOT, "public", "revamp");
 const LOCALES = ["en", "fr", "ar", "ary"];
-const NS = ["meta", "home", "sections", "common", "simulator", "pricing", "faq", "calculator", "beta"];
+const NS = ["meta", "home", "sections", "common", "simulator", "pricing", "faq", "calculator", "beta", "legal"];
 const PAGES = ["simulator", "calculator", "pricing", "faq", "beta"];
+const LEGAL = ["terms", "privacy", "cookies"];
 
 const rd = (f) => fs.readFileSync(path.join(SRC, f), "utf8");
 const has = (f) => fs.existsSync(path.join(SRC, f));
@@ -32,10 +33,26 @@ const analytics = await bundle("revamp/analytics-entry.ts", "IGA");
 const shared = rd("src/shared.js");
 const IG = new Function("I18N", `${finance};${shared};return IG;`)(I18N);
 
+// The legal pages are written from messages/<locale>/legal.json: one section per entry, so adding a section is a copy change only.
+const legalPage = (doc) => `<section class="page-head" aria-labelledby="${doc}-title">
+  <div class="wrap legal-head">
+    <p class="eyebrow rv" data-i18n="legal.eyebrow"></p>
+    <h1 class="display h1p rv" id="${doc}-title" style="--d:1" data-i18n="legal.${doc}.title"></h1>
+    <p class="lead rv" style="--d:2" data-i18n="legal.${doc}.lede"></p>
+    <nav class="legal-nav rv" style="--d:3" data-i18n-aria="legal.eyebrow">${LEGAL.map((d) => `<a href="#${d}" data-legal="${d}" data-i18n="common.footer.${d}"></a>`).join("")}</nav>
+  </div>
+</section>
+<article class="wrap legal">
+${Object.keys(I18N.en.legal[doc].sections).map((k) => `  <section><h2 data-i18n="legal.${doc}.sections.${k}.title"></h2><div class="legal-body" data-i18n="legal.${doc}.sections.${k}.body"></div></section>`).join("\n")}
+${doc === "cookies" ? '  <p><button class="btn btn-ghost" type="button" data-consent-open data-i18n="legal.consent.settings"></button></p>\n' : ""}  <p class="small muted" data-i18n="legal.updated"></p>
+</article>`;
+
 let n = 0;
 let body = rd("src/body.html")
   .replace("<!--@PAGES-->", () =>
-    PAGES.map((id) => `<main class="view" id="view-${id}" data-view="${id}" hidden>\n${rd(`src/pages/${id}.html`)}\n</main>`).join("\n"),
+    [...PAGES, ...LEGAL]
+      .map((id) => `<main class="view" id="view-${id}" data-view="${id}" hidden>\n${LEGAL.includes(id) ? legalPage(id) : rd(`src/pages/${id}.html`)}\n</main>`)
+      .join("\n"),
   )
   .replace(/<!--@LOGO-->/g, () => rd("frag/logo.html"))
   .replace(/<!--@AGADIR-->/g, () => rd("frag/agadir.html").replace(/ag-g/g, `ag-g${++n}`))
@@ -82,7 +99,7 @@ const html = `<!DOCTYPE html>
 <title>${esc(IG.t("en", "meta.home.title"))}</title>
 <meta name="description" content="${esc(IG.t("en", "meta.home.description"))}">
 <link rel="icon" href="/favicon.ico">
-<script>try{if(localStorage.getItem('igudar-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<script>(function(d){try{if(localStorage.getItem('igudar-theme')==='light')d.setAttribute('data-theme','light');if(localStorage.getItem('igudar-bar')==='off')d.classList.add('no-bar');var q=location.pathname.replace(/[/]$/,'');if(q.slice(-5)==='/beta')d.setAttribute('data-view','beta')}catch(e){}})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
