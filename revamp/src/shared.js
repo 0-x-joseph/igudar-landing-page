@@ -44,11 +44,14 @@ var IG = (function () {
     };
   }
 
-  function fill(str, args) {
-    // ICU plural, the one shape the messages use: {n, plural, =1 {# x} other {# y}}
-    str = str.replace(/\{(\w+), plural, =1 \{([^{}]*)\} other \{([^{}]*)\}\}/g, function (_, k, one, other) {
-      var v = args[k];
-      return (Number(v) === 1 ? one : other).replace(/#/g, v);
+  function fill(str, args, lang) {
+    // ICU plural with any branches ({n, plural, =1 {..} =2 {..} few {# ..} other {# ..}}): exact =N first, then the language's plural category
+    str = str.replace(/\{(\w+), plural,((?:\s*(?:=\d+|zero|one|two|few|many|other)\s*\{[^{}]*\})+)\s*\}/g, function (_, k, body) {
+      var v = Number(args[k]), map = {}, cat = 'other';
+      body.replace(/(=\d+|\w+)\s*\{([^{}]*)\}/g, function (_, sel, txt) { map[sel] = txt; });
+      try { cat = new Intl.PluralRules(lang === 'ary' ? 'ar' : lang).select(v); } catch (e) {}
+      var pick = map['=' + v] != null ? map['=' + v] : map[cat] != null ? map[cat] : map.other;
+      return pick.replace(/#/g, args[k]);
     });
     return str.replace(/\{(\w+)\}/g, function (m, k) { return args[k] != null ? args[k] : m; }).replace(/\n/g, ' ');
   }
@@ -59,7 +62,7 @@ var IG = (function () {
     var args = baseArgs(lang), o = OVERRIDES[key], k;
     if (o) for (k in o) args[k] = o[k];
     if (extra) for (k in extra) args[k] = extra[k];
-    return fill(s, args);
+    return fill(s, args, lang);
   }
 
   /* One sentence per line, for display headings marked data-lines. Presentation only: the words are untouched. */

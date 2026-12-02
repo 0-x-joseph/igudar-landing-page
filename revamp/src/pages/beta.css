@@ -98,7 +98,7 @@ html[dir="rtl"] #view-beta .bapply-mini li { padding: 7px 8px 7px 14px; }
 #view-beta .bset { border: 0; margin: 0; padding: 0; min-width: 0; }
 #view-beta .bset-legend { display: flex; align-items: center; gap: 12px; width: 100%; padding: 0; float: none; font-size: .8125rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 #view-beta .bset-legend::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-#view-beta .bset-n { color: var(--saffron); letter-spacing: .04em; }
+#view-beta .bset-n { color: var(--saffron-text); letter-spacing: .04em; }
 #view-beta .bset-body { display: grid; gap: 22px; margin-top: 20px; }
 #view-beta .brow2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 18px; }
 #view-beta .bfield { display: grid; gap: 8px; min-width: 0; align-content: start; }
