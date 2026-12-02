@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node revamp/build.mjs",
     "dev": "next dev",
+    "prebuild": "node revamp/build.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -39,6 +41,7 @@
     "@types/node": "^22.20.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "esbuild": "^0.27.7",
     "eslint": "^9",
     "eslint-config-next": "16.2.4",
     "jsdom": "^30.1.2",

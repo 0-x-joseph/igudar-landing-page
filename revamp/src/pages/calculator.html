@@ -1,0 +1,66 @@
+<section id="calculator-top" aria-labelledby="calculator-title">
+  <div class="wrap"><div class="page-head">
+    <span class="eyebrow rv" data-i18n="calculator.page.eyebrow"></span>
+    <h1 class="display h1p rv" style="--d:1" id="calculator-title" data-i18n="calculator.page.title"></h1>
+    <p class="lead rv" style="--d:2" data-i18n="calculator.page.intro"></p>
+  </div></div>
+</section>
+
+<section class="section cv-section">
+  <div class="wrap">
+    <div class="cv-grid">
+
+      <section class="cv-in card rv" data-spot aria-labelledby="calculator-inputs-title">
+        <div class="cv-bhead">
+          <h2 class="h3 display" id="calculator-inputs-title" data-i18n="calculator.inputs.title"></h2>
+          <p class="muted small" data-i18n="calculator.inputs.intro"></p>
+        </div>
+        <div class="cv-fields">
+          <div class="cv-field">
+            <label class="cv-label" for="calculator-amount" data-i18n="calculator.inputs.amountLabel"></label>
+            <div class="cv-amount">
+              <button class="step-btn" type="button" data-cv-step="-1" data-i18n-aria="simulator.ticket.decrease"><svg aria-hidden="true"><use href="#i-minus"/></svg></button>
+              <div class="cv-box">
+                <input class="num" id="calculator-amount" type="text" inputmode="numeric" autocomplete="off" spellcheck="false">
+                <span class="cv-unit" data-cv="unit" aria-hidden="true"></span>
+              </div>
+              <button class="step-btn" type="button" data-cv-step="1" data-i18n-aria="simulator.ticket.increase"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+            </div>
+          </div>
+          <div class="cv-field">
+            <label class="cv-label" for="calculator-project" data-i18n="calculator.inputs.projectLabel"></label>
+            <div class="cv-box cv-box-wide">
+              <input class="num" id="calculator-project" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="calculator-project-note">
+              <span class="cv-unit" data-cv="unit" aria-hidden="true"></span>
+            </div>
+            <p class="tiny" id="calculator-project-note" data-cv="projectNote"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cv-out" aria-labelledby="calculator-own-title">
+        <h2 class="cv-sr" id="calculator-own-title" data-i18n="calculator.ownership.title"></h2>
+        <div class="cv-stats" aria-live="polite">
+          <div class="cv-stat card rv" style="--d:1" data-spot>
+            <h3 data-i18n="calculator.ownership.shareLabel"></h3>
+            <p class="cv-big num" data-cv="share"></p>
+            <div class="cv-meter" aria-hidden="true"><i data-cv-bar="share"></i></div>
+            <p class="tiny" data-i18n="calculator.ownership.shareNote"></p>
+          </div>
+          <div class="cv-stat card rv" style="--d:2" data-spot>
+            <h3 data-i18n="calculator.ownership.investorsLabel"></h3>
+            <p class="cv-big num" data-cv="investors"></p>
+            <div class="cv-seats" aria-hidden="true" data-cv-seats></div>
+            <p class="tiny" data-cv="investorsNote"></p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="cv-foot rv">
+      <p class="cv-links" data-cv="links"></p>
+      <p class="notice"><svg aria-hidden="true"><use href="#i-info"/></svg><span data-i18n="common.notice.indicative"></span></p>
+    </div>
+  </div>
+</section>

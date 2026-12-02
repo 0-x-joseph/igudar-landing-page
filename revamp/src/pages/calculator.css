@@ -1,0 +1,40 @@
+/* Fees and ownership calculator: same controls as the simulator, inputs on the start side, results beside them. */
+#view-calculator .cv-section { padding-top: 0; }
+#view-calculator .cv-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+#view-calculator .cv-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(20px, 3vw, 40px); align-items: stretch; }
+#view-calculator .cv-in { padding: clamp(22px, 2.8vw, 36px); display: grid; gap: 26px; align-content: start; }
+#view-calculator .cv-bhead { display: grid; gap: 6px; }
+#view-calculator .cv-bhead .h3 { font-size: clamp(1.45rem, 2.1vw, 1.9rem); }
+#view-calculator .cv-fields { display: grid; gap: 24px; }
+#view-calculator .cv-field { display: grid; gap: 10px; }
+#view-calculator .cv-label { font-size: .875rem; font-weight: 600; color: var(--muted); }
+#view-calculator .cv-amount { display: flex; align-items: center; gap: 10px; }
+#view-calculator .cv-box { flex: 1; min-width: 0; display: grid; justify-items: center; gap: 2px; padding: 10px 6px; border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--fg) 5%, transparent); box-shadow: var(--edge); transition: box-shadow .2s; }
+#view-calculator .cv-box:focus-within { box-shadow: inset 0 0 0 1.5px var(--violet-hi); }
+#view-calculator .cv-box input { width: 100%; min-width: 0; border: 0; background: transparent; color: var(--fg); text-align: center; padding: 0;
+  font: 700 clamp(1.9rem, 3vw, 2.5rem)/1.05 var(--sans); letter-spacing: -.03em; }
+#view-calculator .cv-box input:focus { outline: none; }
+#view-calculator .cv-unit { font-size: .75rem; font-weight: 700; letter-spacing: .06em; color: var(--saffron-text); }
+#view-calculator .step-btn:disabled { opacity: .35; cursor: not-allowed; }
+
+#view-calculator .cv-out { min-width: 0; display: grid; }
+#view-calculator .cv-stats { display: grid; gap: 16px; align-content: stretch; }
+#view-calculator .cv-stat { padding: clamp(22px, 2.6vw, 30px); display: grid; gap: 10px; align-content: start; min-width: 0; }
+#view-calculator .cv-stat h3 { font: 600 .9375rem/1.35 var(--sans); color: var(--muted); }
+#view-calculator .cv-big { display: inline-block; font-size: clamp(2.4rem, 4.4vw, 3.8rem); font-weight: 700; letter-spacing: -.04em; line-height: 1; overflow-wrap: anywhere; }
+#view-calculator .cv-meter { height: 12px; border-radius: 6px; background: color-mix(in srgb, var(--fg) 9%, transparent); overflow: hidden; margin-block: 4px; }
+#view-calculator .cv-meter i { display: block; height: 100%; width: max(6px, calc(var(--w, 0) * 100%)); border-radius: 6px; background: var(--saffron); box-shadow: 0 0 14px color-mix(in srgb, var(--saffron) 70%, transparent); }
+html.motion #view-calculator .cv-meter i { transition: width .3s var(--ease); }
+#view-calculator .cv-seats { display: grid; grid-template-columns: repeat(auto-fill, minmax(12px, 1fr)); gap: 5px; margin-block: 6px 2px; }
+#view-calculator .cv-seats.dense { grid-template-columns: repeat(auto-fill, minmax(9px, 1fr)); gap: 4px; }
+#view-calculator .cv-seats i { aspect-ratio: 1; border-radius: 3px; background: color-mix(in srgb, var(--fg) 14%, transparent); transition: background .2s; }
+#view-calculator .cv-seats i.on { background: var(--saffron); }
+
+#view-calculator .cv-foot { display: grid; gap: 18px; margin-top: clamp(28px, 4vw, 44px); }
+#view-calculator .cv-links { font-size: 1rem; color: var(--muted); max-width: 72ch; }
+#view-calculator .cv-links .link { display: inline; }
+
+@media (max-width: 900px) {
+  #view-calculator .cv-grid { grid-template-columns: minmax(0, 1fr); }
+}

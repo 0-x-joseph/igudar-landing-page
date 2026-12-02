@@ -1,0 +1,177 @@
+<section id="simulator-top" aria-labelledby="simulator-title">
+  <div class="wrap"><div class="page-head">
+    <span class="eyebrow rv" data-i18n="simulator.page.eyebrow"></span>
+    <h1 class="display h1p rv" style="--d:1" id="simulator-title" data-i18n="simulator.page.title"></h1>
+    <p class="lead rv" style="--d:2" data-i18n="simulator.page.intro"></p>
+  </div></div>
+</section>
+
+<section class="section sv-section">
+  <div class="wrap sv-grid">
+
+    <!-- compact summary, mobile only: sticks under the nav while the results scroll -->
+    <div class="sv-sticky" role="region" data-i18n-aria="simulator.sticky.label" aria-live="polite">
+      <div class="sv-sticky-in">
+        <p class="sv-sticky-fig num" data-sv="stickyFigures"></p>
+        <p class="sv-sticky-sc" data-sv="stickyScenario"></p>
+      </div>
+    </div>
+
+    <!-- controls -->
+    <aside class="sv-ctl card rv" data-spot>
+      <div class="sv-field">
+        <label class="sv-label" for="simulator-amount" data-i18n="simulator.controls.amountLabel"></label>
+        <div class="sv-amount">
+          <button class="step-btn" type="button" data-sv-step="-1" data-i18n-aria="simulator.ticket.decrease"><svg aria-hidden="true"><use href="#i-minus"/></svg></button>
+          <div class="sv-amount-box">
+            <input class="num" id="simulator-amount" type="text" inputmode="numeric" autocomplete="off" spellcheck="false">
+            <span class="sv-unit" data-sv="unit" aria-hidden="true"></span>
+          </div>
+          <button class="step-btn" type="button" data-sv-step="1" data-i18n-aria="simulator.ticket.increase"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+        </div>
+      </div>
+
+      <div class="sv-field">
+        <label class="sv-sr" for="simulator-slider" data-sv="sliderLabel"></label>
+        <input type="range" id="simulator-slider" min="25000" max="500000" step="5000" value="25000">
+        <div class="sv-range-ends num tiny" aria-hidden="true"><span data-sv="min"></span><span data-sv="max"></span></div>
+        <p class="tiny sv-steps" data-sv="stepsNote"></p>
+      </div>
+
+      <fieldset class="sv-scen">
+        <legend class="sv-label" data-i18n="simulator.scenario.legend"></legend>
+        <div class="sv-seg">
+          <label><input type="radio" name="simulator-scenario" value="pessimistic" id="simulator-sc-pessimistic"><span data-i18n="common.scenarios.pessimistic"></span></label>
+          <label><input type="radio" name="simulator-scenario" value="base" id="simulator-sc-base" checked><span data-i18n="common.scenarios.base"></span></label>
+          <label><input type="radio" name="simulator-scenario" value="optimistic" id="simulator-sc-optimistic"><span data-i18n="common.scenarios.optimistic"></span></label>
+        </div>
+        <p class="small muted sv-assume" aria-live="polite"><b data-sv="scenarioCurrent"></b> <span data-sv="scenarioDesc"></span></p>
+      </fieldset>
+
+      <div class="sv-hold">
+        <p class="sv-hold-t"><svg aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="simulator.controls.holding"></span></p>
+        <p class="tiny" data-i18n="simulator.controls.holdingNote"></p>
+      </div>
+
+      <p class="notice"><svg aria-hidden="true"><use href="#i-info"/></svg><span data-i18n="common.notice.indicative"></span></p>
+    </aside>
+
+    <!-- results -->
+    <div class="sv-out">
+
+      <section class="sv-block" aria-labelledby="simulator-results-title">
+        <div class="sv-bhead">
+          <h2 class="h3 display" id="simulator-results-title" data-sv="resultsTitle"></h2>
+          <p class="muted small" data-i18n="simulator.results.intro"></p>
+        </div>
+        <div class="sv-stats" aria-live="polite">
+          <div class="sv-stat card rv" data-spot data-stat="netCash">
+            <div class="sv-stat-top">
+              <h3 data-sv="label.netCash"></h3>
+              <button type="button" class="sv-q" aria-expanded="false" aria-controls="simulator-x-netCash" data-sv-aria="x.netCash"><svg aria-hidden="true"><use href="#i-info"/></svg></button>
+            </div>
+            <p class="sv-big num" data-sv="v.netCash"></p>
+            <p class="tiny" data-sv="cap.netCash"></p>
+            <div class="sv-x" id="simulator-x-netCash" hidden><p data-sv="x.netCash"></p><a class="link" href="#home" data-scroll="#money" data-i18n="simulator.results.howCalculated"></a></div>
+          </div>
+          <div class="sv-stat card rv" style="--d:1" data-spot data-stat="netProfit">
+            <div class="sv-stat-top">
+              <h3 data-sv="label.netProfit"></h3>
+              <button type="button" class="sv-q" aria-expanded="false" aria-controls="simulator-x-netProfit" data-sv-aria="x.netProfit"><svg aria-hidden="true"><use href="#i-info"/></svg></button>
+            </div>
+            <p class="sv-big num sv-gold" data-sv="v.netProfit"></p>
+            <p class="tiny" data-sv="cap.netProfit"></p>
+            <div class="sv-x" id="simulator-x-netProfit" hidden><p data-sv="x.netProfit"></p><a class="link" href="#home" data-scroll="#money" data-i18n="simulator.results.howCalculated"></a></div>
+          </div>
+          <div class="sv-stat card rv" style="--d:2" data-spot data-stat="netIrr">
+            <div class="sv-stat-top">
+              <h3 data-sv="label.netIrr"></h3>
+              <button type="button" class="sv-q" aria-expanded="false" aria-controls="simulator-x-netIrr" data-sv-aria="x.netIrr"><svg aria-hidden="true"><use href="#i-info"/></svg></button>
+            </div>
+            <p class="sv-big num" data-sv="v.netIrr"></p>
+            <p class="tiny" data-sv="cap.netIrr"></p>
+            <div class="sv-x" id="simulator-x-netIrr" hidden><p data-sv="x.netIrr"></p><a class="link" href="#home" data-scroll="#money" data-i18n="simulator.results.howCalculated"></a></div>
+          </div>
+          <div class="sv-stat card rv" style="--d:3" data-spot data-stat="moneyMultiple">
+            <div class="sv-stat-top">
+              <h3 data-sv="label.moneyMultiple"></h3>
+              <button type="button" class="sv-q" aria-expanded="false" aria-controls="simulator-x-moneyMultiple" data-sv-aria="x.moneyMultiple"><svg aria-hidden="true"><use href="#i-info"/></svg></button>
+            </div>
+            <p class="sv-big num" data-sv="v.moneyMultiple"></p>
+            <p class="tiny" data-sv="cap.moneyMultiple"></p>
+            <div class="sv-x" id="simulator-x-moneyMultiple" hidden><p data-sv="x.moneyMultiple"></p><a class="link" href="#home" data-scroll="#money" data-i18n="simulator.results.howCalculated"></a></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sv-block" aria-labelledby="simulator-compare-title">
+        <div class="sv-bhead">
+          <h2 class="h3 display" id="simulator-compare-title" data-i18n="simulator.compare.title"></h2>
+          <p class="muted small" data-i18n="simulator.compare.intro"></p>
+          <p class="sv-outlay num" data-sv="outlay"></p>
+        </div>
+        <ul class="sv-cmp" data-sv-list="compare" aria-live="polite"></ul>
+      </section>
+
+      <section class="sv-block card sv-pad rv" data-spot aria-labelledby="simulator-bank-title">
+        <div class="sv-bhead">
+          <h2 class="h3 display" id="simulator-bank-title" data-i18n="simulator.bank.title"></h2>
+          <p class="muted small" data-sv="bankIntro"></p>
+        </div>
+        <div class="bars sv-bank" aria-live="polite">
+          <div class="bar sv-bar-you"><span data-sv="bankYou"></span><div class="bar-track"><div class="bar-fill" data-sv-bar="you"></div></div><b class="num" data-sv="bankYouV"></b></div>
+          <div class="bar is-bank"><span data-sv="bankDep"></span><div class="bar-track"><div class="bar-fill" data-sv-bar="dep"></div></div><b class="num" data-sv="bankDepV"></b></div>
+        </div>
+        <p class="small muted sv-bank-msg" data-sv="bankWins"></p>
+        <p class="sv-bank-lose" role="status" data-sv-wrap="bankLoses"><svg aria-hidden="true"><use href="#i-info"/></svg><span data-i18n="simulator.bank.loses"></span></p>
+      </section>
+
+      <section class="sv-block card sv-pad rv" data-spot aria-labelledby="simulator-bridge-title">
+        <div class="sv-bhead">
+          <h2 class="h3 display" id="simulator-bridge-title" data-i18n="simulator.bridge.title"></h2>
+          <p class="muted small" data-sv="bridgeIntro"></p>
+        </div>
+        <p class="sv-keep" data-sv="bridgeKeep" aria-live="polite"></p>
+        <div class="sv-stack" role="img" data-sv-aria="bridge">
+          <i class="sg sg-reserveVacancy"><b class="num"></b></i><i class="sg sg-platformFee"><b class="num"></b></i><i class="sg sg-is"><b class="num"></b></i><i class="sg sg-withholding"><b class="num"></b></i><i class="sg sg-investor"><b class="num"></b></i>
+        </div>
+        <div class="sv-ticks num" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        <ul class="sv-legend" data-sv-list="bridge"></ul>
+      </section>
+
+      <section class="sv-block card sv-pad rv" data-spot aria-labelledby="simulator-fees-title">
+        <div class="sv-bhead">
+          <h2 class="h3 display" id="simulator-fees-title" data-i18n="simulator.fees.title"></h2>
+          <p class="muted small" data-sv="feesIntro"></p>
+        </div>
+        <dl class="sv-fees" data-sv-list="fees" aria-live="polite"></dl>
+      </section>
+
+      <section class="sv-block card sv-pad sv-interest rv" data-spot aria-labelledby="simulator-interest-title">
+        <div class="sv-form-wrap" data-sv-wrap="form">
+          <div class="sv-bhead">
+            <h2 class="h3 display" id="simulator-interest-title" data-i18n="simulator.interest.title"></h2>
+            <p class="muted small" data-sv="interestIntro"></p>
+          </div>
+          <form class="sv-form" id="simulator-form" novalidate>
+            <div class="sv-input">
+              <label for="simulator-email" data-i18n="simulator.interest.email"></label>
+              <input id="simulator-email" type="email" required autocomplete="email">
+            </div>
+            <label class="sv-check" for="simulator-consent">
+              <input id="simulator-consent" type="checkbox">
+              <span data-i18n="simulator.interest.consent"></span>
+            </label>
+            <p class="form-err" id="simulator-err" role="alert"></p>
+            <div><button class="btn btn-primary btn-lg" type="submit" id="simulator-submit" disabled data-i18n="simulator.interest.submit"></button></div>
+          </form>
+        </div>
+        <div class="sv-done" data-sv-wrap="done" aria-live="polite" hidden>
+          <p class="sv-done-t" tabindex="-1" id="simulator-done"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="simulator.interest.doneTitle"></span></p>
+          <p class="muted small" data-i18n="simulator.interest.doneBody"></p>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</section>

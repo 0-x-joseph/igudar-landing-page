@@ -1,0 +1,124 @@
+<!-- Pricing · page head -->
+<section class="page-head" aria-labelledby="pricing-title">
+  <div class="wrap pr-head">
+    <span class="eyebrow rv" data-i18n="pricing.hero.eyebrow"></span>
+    <h1 class="display h1p rv" id="pricing-title" style="--d:1" data-i18n="pricing.hero.title"></h1>
+    <p class="lead rv" style="--d:2" data-pr="lead"></p>
+    <p class="pr-beta small rv" style="--d:3"><svg aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="pricing.hero.beta"></span></p>
+  </div>
+</section>
+
+<!-- Pricing · the plan: Individual at the minimum ticket, every figure from the engine -->
+<section class="pr-plan-sec" data-i18n-aria="pricing.plans.sectionLabel">
+  <div class="wrap">
+    <ul class="pr-plans" data-i18n-aria="pricing.plans.ariaLabel">
+      <li class="pr-plan card rv" data-spot data-plan="individual">
+        <div class="pr-col pr-id">
+          <span class="tag pr-eyebrow" data-i18n="pricing.plans.items.individual.eyebrow"></span>
+          <h2 class="display h3 pr-title" data-i18n="pricing.plans.items.individual.title"></h2>
+          <p class="muted" data-i18n="pricing.plans.items.individual.audience"></p>
+          <div class="pr-ticket">
+            <span class="pr-k" data-i18n="pricing.plans.minimumTicket"></span>
+            <b class="num pr-ticket-fig" data-pr="ticket"></b>
+            <span class="small muted" data-pr="cap"></span>
+          </div>
+        </div>
+
+        <div class="pr-col pr-fees">
+          <span class="pr-k" data-i18n="pricing.plans.personalFees"></span>
+          <dl class="pr-rows" data-pr="feeRows"></dl>
+          <p class="tiny" data-i18n="pricing.plans.insideCompany"></p>
+        </div>
+
+        <div class="pr-col pr-figs">
+          <span class="tag" data-i18n="common.scenarios.base"></span>
+          <dl class="tiles pr-tiles" aria-live="polite">
+            <div class="tile">
+              <dt data-i18n="pricing.plans.figures.netIrr"></dt>
+              <dd class="big num" data-figure="irr" data-pr="irr"></dd>
+              <dd class="worse num" data-figure="irr-pessimistic" data-pr="irrP"></dd>
+            </div>
+            <div class="tile">
+              <dt data-pr="gainLabel"></dt>
+              <dd class="big num pr-money" data-figure="gain" data-pr="gain"></dd>
+              <dd class="worse num" data-figure="gain-pessimistic" data-pr="gainP"></dd>
+            </div>
+          </dl>
+          <p class="tiny pr-suffix" data-i18n="common.notice.netIndicative"></p>
+          <p class="notice"><svg aria-hidden="true"><use href="#i-info"/></svg><span data-i18n="common.notice.indicative"></span></p>
+        </div>
+      </li>
+    </ul>
+    <p class="pr-foot small muted rv" data-pr="plansFoot"></p>
+  </div>
+</section>
+
+<!-- Pricing · the fee grid: who pays what, and when -->
+<section class="section pr-grid-sec" id="pricing-grid" aria-labelledby="pricing-grid-title">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 class="display h2" id="pricing-grid-title" data-i18n="pricing.table.title"></h2>
+    </div>
+    <div class="pr-grid card rv" data-spot>
+      <div class="pr-table-box">
+        <table class="pr-table">
+          <caption class="pr-sr" data-pr="caption"></caption>
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="pricing.table.headers.fee"></th>
+              <th scope="col" data-i18n="pricing.table.headers.paidBy"></th>
+              <th scope="col" data-i18n="pricing.table.headers.rate"></th>
+              <th scope="col" data-i18n="pricing.table.headers.when"></th>
+              <th scope="col" data-pr="hMeans"></th>
+            </tr>
+          </thead>
+          <tbody data-pr="rows"></tbody>
+        </table>
+      </div>
+      <ul class="pr-stack" data-i18n-aria="pricing.table.ariaLabel" data-pr="stack"></ul>
+    </div>
+    <p class="pr-note small muted rv" data-pr="note"></p>
+  </div>
+</section>
+
+<!-- Pricing · what you pay, and what you don't -->
+<section class="section pr-who-sec" aria-labelledby="pricing-notpaid-title">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 class="display h2" id="pricing-notpaid-title" data-i18n="pricing.notPaid.title"></h2>
+    </div>
+    <ul class="pr-who">
+      <li class="pr-who-card card rv is-you" data-spot>
+        <span class="pr-check" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+        <h3 class="pr-who-title" data-i18n="pricing.notPaid.items.entry.title"></h3>
+        <p class="muted" data-pr="np-entry"></p>
+      </li>
+      <li class="pr-who-card card rv" data-spot style="--d:1">
+        <span class="pr-check" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+        <h3 class="pr-who-title" data-i18n="pricing.notPaid.items.company.title"></h3>
+        <p class="muted" data-pr="np-company"></p>
+      </li>
+      <li class="pr-who-card card rv" data-spot style="--d:2">
+        <span class="pr-check" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+        <h3 class="pr-who-title" data-i18n="pricing.notPaid.items.syndication.title"></h3>
+        <p class="muted" data-pr="np-syndication"></p>
+      </li>
+    </ul>
+    <p class="pr-note small muted rv" data-pr="npFoot"></p>
+  </div>
+</section>
+
+<!-- Pricing · see it on your own amount -->
+<section class="section pr-cta-sec" aria-labelledby="pricing-cta-title">
+  <div class="wrap">
+    <div class="pr-cta card rv" data-spot>
+      <h2 class="display h2" id="pricing-cta-title" data-i18n="pricing.cta.title"></h2>
+      <div class="pr-cta-row">
+        <a class="btn btn-ghost btn-lg pr-arrow" href="#calculator" data-track="pricing_calculator"><span data-i18n="pricing.cta.calculator"></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="link link-arrow pr-arrow" href="#simulator"><span data-i18n="common.nav.simulator"></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="link link-arrow pr-arrow" href="#faq" data-track="pricing_faq"><span data-i18n="pricing.cta.faq"></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <p class="notice"><svg aria-hidden="true"><use href="#i-info"/></svg><span data-i18n="common.notice.indicative"></span></p>
+    </div>
+  </div>
+</section>
