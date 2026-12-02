@@ -22,6 +22,11 @@
   </defs>
 </svg>
 
+<div class="topbar">
+  <a href="#beta" data-track="nav_banner_beta"><i aria-hidden="true"></i><span data-i18n="common.banner.text"></span> <b data-i18n="common.banner.cta"></b></a>
+  <button class="topbar-x" type="button" data-i18n-aria="common.banner.close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+</div>
+
 <header class="nav">
   <div class="nav-bar">
     <a class="logo" href="#home" aria-label="IGUDAR"><!--@LOGO--></a>
@@ -64,7 +69,6 @@
 <!-- 1 · Hero: text left, the building right, product cards floating around it -->
 <section class="hero wrap" id="top">
   <div class="hero-text">
-    <a class="chip" href="#beta" data-track="nav_banner_beta"><i></i><span data-i18n="common.banner.text"></span> <b data-i18n="common.banner.cta"></b></a>
     <h1 class="display" data-lines data-i18n="home.hero.title"></h1>
     <p class="lead" data-i18n="home.hero.subtitle"></p>
     <div class="cta-row">
@@ -89,7 +93,6 @@
       <span class="tiny" data-i18n="simulator.hero.assumptions"></span>
     </div>
     <div class="float f-rent" style="--dx:1;--dy:-.8">
-      <span class="tag" data-i18n="sections.wallet.badge"></span>
       <span class="tiny" data-i18n="sections.wallet.tiles.received.label"></span>
       <b class="num pos" data-fact="wallet.received"></b>
       <span class="tiny" data-i18n="sections.wallet.tiles.received.note"></span>
@@ -461,7 +464,7 @@
           <li><a href="#help" data-page="help" data-i18n="common.footer.links.helpCenter"></a></li>
           <li><a href="#contact" data-page="contact" data-i18n="common.footer.links.contact"></a></li>
           <li><a href="#faq" data-i18n="common.footer.links.faq"></a></li>
-          <li><a href="#privacy" data-page="privacy" data-i18n="common.footer.links.privacyPolicy"></a></li>
+          <li><a href="#privacy" data-i18n="common.footer.links.privacyPolicy"></a></li>
         </ul>
       </nav>
       <nav aria-labelledby="f-company">
@@ -479,9 +482,10 @@
       <div class="foot-legal">
         <span data-i18n="common.footer.copyright"></span>
         <ul>
-          <li><a href="#terms" data-page="terms" data-i18n="common.footer.terms"></a></li>
-          <li><a href="#privacy" data-page="privacy" data-i18n="common.footer.privacy"></a></li>
-          <li><a href="#cookies" data-page="cookies" data-i18n="common.footer.cookies"></a></li>
+          <li><a href="#terms" data-i18n="common.footer.terms"></a></li>
+          <li><a href="#privacy" data-i18n="common.footer.privacy"></a></li>
+          <li><a href="#cookies" data-i18n="common.footer.cookies"></a></li>
+          <li><button type="button" data-consent-open data-i18n="legal.consent.settings"></button></li>
         </ul>
       </div>
     </div>
@@ -489,6 +493,14 @@
 </footer>
 
 <div class="dock"><a class="btn btn-primary btn-lg" href="https://app.igudar.tech/auth/register" data-track="nav_mobile_beta_access" data-i18n="common.cta.applyForBeta"></a></div>
+<section class="consent" id="consent" aria-labelledby="consent-t" hidden>
+  <h2 class="consent-t" id="consent-t" data-i18n="legal.consent.title"></h2>
+  <p data-i18n="legal.consent.body"></p>
+  <div class="consent-btns">
+    <button class="btn btn-ghost" type="button" data-consent="denied" data-i18n="legal.consent.refuse"></button>
+    <button class="btn btn-primary" type="button" data-consent="granted" data-i18n="legal.consent.accept"></button>
+  </div>
+</section>
 <dialog class="wl" id="waitlist" aria-labelledby="wl-title">
   <div class="wl-card">
     <button class="icon-btn wl-x" type="button" data-wl-close data-i18n-aria="beta.waitlist.modal.close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>

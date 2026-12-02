@@ -16,6 +16,7 @@ export const MESSAGE_AREAS = [
   "faq",
   "beta",
   "emails",
+  "legal",
 ] as const;
 export type MessageArea = (typeof MESSAGE_AREAS)[number];
 
