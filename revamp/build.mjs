@@ -32,6 +32,11 @@ const finance = await bundle("lib/finance/index.ts", "IGF");
 const analytics = await bundle("revamp/analytics-entry.ts", "IGA");
 const shared = rd("src/shared.js");
 const IG = new Function("I18N", `${finance};${shared};return IG;`)(I18N);
+// Every plural message must render in every language (Arabic uses =2/few/many branches the page once printed raw).
+const plurals = [];
+const walk = (o, p) => { for (const [k, v] of Object.entries(o)) typeof v === "object" ? walk(v, `${p}.${k}`) : / plural,/.test(v) && plurals.push(`${p}.${k}`.slice(1)); };
+for (const n of NS) walk(I18N.en[n], `.${n}`);
+for (const l of LOCALES) for (const k of plurals) if (/plural,|\{/.test(IG.t(l, k))) throw new Error(`revamp: plural not rendered for ${l} ${k}: ${IG.t(l, k)}`);
 
 // The legal pages are written from messages/<locale>/legal.json: one section per entry, so adding a section is a copy change only.
 const legalPage = (doc) => `<section class="page-head" aria-labelledby="${doc}-title">
