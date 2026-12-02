@@ -6,7 +6,7 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
   var store = { get: function (k) { try { return localStorage.getItem(k); } catch { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch {} } };
-  var VIEWS = ['home', 'simulator', 'calculator', 'pricing', 'faq', 'beta'];
+  var VIEWS = ['home', 'simulator', 'calculator', 'pricing', 'faq', 'beta', 'terms', 'privacy', 'cookies'];
   var NATIVE = { en: 'English', fr: 'Français', ar: 'العربية', ary: 'الدارجة' };
   /* Live site: one page answers /, /simulator… and /fr, /ar, /ary + the same paths (proxy.ts). The path picks the
      language and the view; the prototype build keeps #view routing. */
@@ -21,7 +21,9 @@
   var lang = LIVE ? (fromPath().lang || stored || browserLang()) : (stored || 'en');
   function viewPath(v) { return (PREFIX[lang] + (v === 'home' ? '' : '/' + v)) || '/'; }
   IG.bucket = function (v) { return window.IGA ? IGA.ticketBucket(v) : ''; };
-  IG.track = function (event, props) { if (LIVE && window.IGA) { try { IGA.track(event, props || {}); } catch {} } };
+  /* Visit measurement runs only after the visitor accepts it in the cookie card (Law 09-08). */
+  function measuring() { return store.get('igudar-consent') === 'granted'; }
+  IG.track = function (event, props) { if (LIVE && window.IGA && measuring()) { try { IGA.track(event, props || {}); } catch {} } };
   var theme = store.get('igudar-theme') === 'light' ? 'light' : 'dark';
   var current = null, heroGL = null, howGL = null, lenis = null, pendingScroll = null;
   IG.setLang(lang);
@@ -79,7 +81,7 @@
   }
   function setTitle() {
     if (!current) return;
-    var ns = current === 'home' ? 'meta.home' : current + '.meta';
+    var ns = current === 'home' ? 'meta.home' : /^(terms|privacy|cookies)$/.test(current) ? 'legal.' + current + '.meta' : current + '.meta';
     doc.title = IG.t(lang, ns + '.title');
     var d = $('meta[name="description"]'); if (d) d.setAttribute('content', IG.t(lang, ns + '.description'));
   }
@@ -274,7 +276,7 @@
   IG.send = function (form, payload) {
     if (!LIVE) return new Promise(function (ok) { setTimeout(function () { IG.proto(''); ok({ ok: true }); }, 700); });
     var body = { locale: lang }, k, attr = {};
-    try { attr = window.IGA ? IGA.formAttribution() : {}; } catch {}
+    try { attr = window.IGA && measuring() ? IGA.formAttribution() : { path: location.pathname }; } catch {}
     for (k in payload) body[k] = payload[k];
     for (k in attr) body[k] = attr[k];
     return fetch('/api/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
@@ -322,6 +324,23 @@
     });
   });
 
+  /* ── cookie consent: language, theme and this choice are necessary storage; measurement waits for "Accept" ── */
+  var consentBox = $('#consent');
+  function consentOpen(on) { consentBox.hidden = !on; root.classList.toggle('consent-open', on); }
+  function consentSet(v) {
+    var was = measuring(); store.set('igudar-consent', v); consentOpen(false);
+    if (!LIVE || !window.IGA) return;
+    if (v === 'granted' && !was) { try { IGA.startAnalytics(); } catch {} IG.track('page_view'); }
+    if (v === 'denied' && was) { try { IGA.stopAnalytics(); IGA.forgetVisitor(); } catch {} }
+  }
+  doc.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-consent], [data-consent-open]'); if (!b) return;
+    if (b.hasAttribute('data-consent-open')) consentOpen(true); else consentSet(b.getAttribute('data-consent'));
+  });
+
+  /* ── beta line: closing it hides it on this browser ── */
+  $('.topbar-x').addEventListener('click', function () { store.set('igudar-bar', 'off'); root.classList.add('no-bar'); });
+
   /* ── pointer ── */
   if (fine.matches) {
     window.addEventListener('pointermove', function (e) {
@@ -342,7 +361,8 @@
   function setMotion() { root.classList.toggle('motion', !reduce.matches); }
   setMotion(); if (reduce.addEventListener) reduce.addEventListener('change', setMotion);
   applyTheme();
-  if (LIVE && window.IGA) { try { IGA.startAnalytics(); } catch {} }
+  if (LIVE && window.IGA && measuring()) { try { IGA.startAnalytics(); } catch {} }
+  consentOpen(!store.get('igudar-consent'));
   if (LIVE && fromPath().lang !== (lang === 'en' ? null : lang)) history.replaceState(null, '', viewPath(fromPath().view) + location.hash);
   if (window.IGPAGES) VIEWS.forEach(function (id) { var p = IGPAGES[id]; if (p && p.init) { try { p.init(viewEl(id)); } catch (e) { console.error('init ' + id, e); } } });
   applyLang();

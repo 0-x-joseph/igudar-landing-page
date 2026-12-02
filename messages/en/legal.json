@@ -1,0 +1,122 @@
+{
+  "updated": "Last updated: 2 December 2026",
+  "eyebrow": "Legal",
+  "terms": {
+    "meta": {
+      "title": "Terms of use | IGUDAR",
+      "description": "The rules for using the IGUDAR website: what it is, what it is not, and who to contact."
+    },
+    "title": "Terms of use",
+    "lede": "The rules for using this website, in plain language.",
+    "sections": {
+      "site": {
+        "title": "What this website is",
+        "body": "<p>This website presents IGUDAR, a fractional real-estate platform being prepared in Morocco, and its closed beta. It explains how the platform is meant to work, its fees and its rules, and lets you join the waitlist or apply for the beta.</p>"
+      },
+      "offer": {
+        "title": "Not an offer",
+        "body": "<p>Nothing on this website is an offer or a solicitation to invest. No investment is collected before IGUDAR holds its AMMC licence (Law 15-18 on participatory financing). The figures in the simulator and the calculator are indicative simulations based on the IGUDAR financial model: returns are not guaranteed, and they are not financial advice.</p>"
+      },
+      "beta": {
+        "title": "The closed beta",
+        "body": "<p>The beta runs on the platform at app.igudar.tech, with demo money only: no real money is collected or moved. A founder approves each account by hand. Before you start, the platform shows you its own consent screen and rules.</p>"
+      },
+      "use": {
+        "title": "Using the website",
+        "body": "<ul><li>Use the website and its forms for their purpose, with your own details.</li><li>Do not try to disrupt the website, get around its protections or collect its content automatically.</li><li>The texts, the IGUDAR name and logo, the illustrations and the design belong to IGUDAR. Do not copy or reuse them without our written permission.</li></ul>"
+      },
+      "liability": {
+        "title": "Our responsibility",
+        "body": "<p>We write this website carefully and correct it when we find a mistake, but we cannot promise that it is always complete, up to date or available. Decisions you make based on it are your own. Links to other websites are there for convenience; we are not responsible for their content.</p>"
+      },
+      "changes": {
+        "title": "Changes and applicable law",
+        "body": "<p>We may update these terms; the date at the top of the page shows the latest version. These terms are governed by Moroccan law.</p>"
+      },
+      "contact": {
+        "title": "Contact",
+        "body": "<p>Questions about these terms: <a href=\"mailto:hello@igudar.tech\">hello@igudar.tech</a>.</p>"
+      }
+    }
+  },
+  "privacy": {
+    "meta": {
+      "title": "Privacy policy | IGUDAR",
+      "description": "What the IGUDAR website collects, why, who handles it and how to use your rights."
+    },
+    "title": "Privacy policy",
+    "lede": "What we collect, why, who handles it, and how to reach us about it.",
+    "sections": {
+      "who": {
+        "title": "Who is responsible",
+        "body": "<p>IGUDAR runs this website and decides how the data collected here is used. Your data is handled under Moroccan personal-data law (Law 09-08), overseen by the CNDP. Contact: <a href=\"mailto:hello@igudar.tech\">hello@igudar.tech</a>.</p>"
+      },
+      "what": {
+        "title": "What we collect",
+        "body": "<ul><li><strong>Waitlist:</strong> your email address, your language and the time you gave your consent.</li><li><strong>Simulator interest:</strong> your email address, the amount and the scenario you chose, and the time you gave your consent.</li><li><strong>Beta application:</strong> your first name, email address, city and country, ticket range, experience and the time you gave your consent.</li><li><strong>Visit measurement, only if you accept it:</strong> a random visitor number, the pages you open, your language, the site you came from, the campaign tags in the link, and steps such as clicking a button, opening a form or the amount range you try in the simulator. These events never contain your name or email address. If you accepted, a form you send is linked to that visitor number and those tags.</li><li><strong>Technical data:</strong> as with any website, our hosting provider receives your IP address and browser details to deliver the pages and protect them from abuse.</li></ul>"
+      },
+      "why": {
+        "title": "Why we use it",
+        "body": "<ul><li>To keep your place on the waitlist and email you about the beta and the launch.</li><li>To review your beta application and contact you about it.</li><li>To follow up on the interest you expressed in the simulator.</li><li>With your consent, to see which pages and steps work, so we can improve the website.</li><li>To keep the forms safe from spam and abuse.</li></ul><p>We do not sell your data and we do not use it for advertising.</p>"
+      },
+      "providers": {
+        "title": "Who handles it for us",
+        "body": "<p>We use a few service providers, who only process data on our instructions: Vercel (website hosting), Supabase (database) and Resend (sending emails). These providers may process data on servers outside Morocco.</p>"
+      },
+      "keep": {
+        "title": "How long we keep it",
+        "body": "<p>We keep your data while the waitlist, the beta or your request is active, then delete it. You can ask us to delete it at any time.</p>"
+      },
+      "rights": {
+        "title": "Your rights",
+        "body": "<p>Under Law 09-08 you can ask to see the data we hold about you, have it corrected or deleted, and object to its use. Write to <a href=\"mailto:hello@igudar.tech\">hello@igudar.tech</a> from the address concerned. You can also contact the CNDP (cndp.ma).</p>"
+      },
+      "cookies": {
+        "title": "Cookies",
+        "body": "<p>How this website uses cookies and browser storage, and how to change your choice, is explained in the <a href=\"#cookies\">cookie policy</a>.</p>"
+      },
+      "changes": {
+        "title": "Changes",
+        "body": "<p>We may update this policy; the date at the top of the page shows the latest version.</p>"
+      }
+    }
+  },
+  "cookies": {
+    "meta": {
+      "title": "Cookie policy | IGUDAR",
+      "description": "What the IGUDAR website stores in your browser, and how to change your choice."
+    },
+    "title": "Cookie policy",
+    "lede": "What this website stores in your browser, and how to change your choice.",
+    "sections": {
+      "summary": {
+        "title": "In short",
+        "body": "<p>We use no advertising cookies and no third-party trackers. The website keeps a few small items in your browser storage, which works like cookies. The ones the website needs are always on; visit measurement runs only if you accept it.</p>"
+      },
+      "necessary": {
+        "title": "Necessary (always on)",
+        "body": "<ul><li><strong>igudar-lang</strong>: the language you chose.</li><li><strong>igudar-theme</strong>: light or dark display.</li><li><strong>igudar-consent</strong>: your choice about visit measurement.</li><li><strong>igudar-bar</strong>: remembers that you closed the beta banner.</li></ul><p>They stay in your browser until you clear it, and are never sent to anyone.</p>"
+      },
+      "measure": {
+        "title": "Visit measurement (only if you accept)",
+        "body": "<ul><li><strong>igudar_vid</strong>: a random visitor number, kept until you clear your browser or refuse measurement.</li><li><strong>igudar_sid</strong>: a random number for the current tab, deleted when you close it.</li><li><strong>igudar_utm</strong>: the campaign tags of the link you arrived from, deleted when you close the tab.</li></ul><p>They are sent only to our own server, with the events described in the <a href=\"#privacy\">privacy policy</a>. If your browser sends Do Not Track or Global Privacy Control, nothing is sent, even if you accept.</p>"
+      },
+      "third": {
+        "title": "Content from other servers",
+        "body": "<p>To display the page, your browser downloads the fonts from Google Fonts and two scripts (the 3D and the smooth scrolling) from cdnjs and jsDelivr. Like any server, they receive your IP address when your browser asks for these files.</p>"
+      },
+      "choice": {
+        "title": "Change your choice",
+        "body": "<p>You can change your choice at any time with the button below or the “Cookie settings” link at the bottom of every page. Refusing deletes the measurement items from your browser.</p>"
+      }
+    }
+  },
+  "consent": {
+    "label": "Cookie consent",
+    "title": "Cookies",
+    "body": "We would like to measure visits to improve this website: no advertising, no third-party trackers. You can change your choice at any time. <a href=\"#cookies\">Cookie policy</a>",
+    "accept": "Accept",
+    "refuse": "Refuse",
+    "settings": "Cookie settings"
+  }
+}
